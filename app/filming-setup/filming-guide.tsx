@@ -9,12 +9,18 @@ import styles from "./page.module.css";
 import SupportBooking from "./support-booking";
 
 type Gimbal = "osmo-mobile-6" | "osmo-mobile-se";
-type Clip = { file: string; title: string; duration: string; captions?: string };
+type Clip = { file: string; title: string; duration: string; captions?: string; credit?: { name: string; url: string } };
 
 const clips: Record<Gimbal | "mic-mini" | "gimbal-functions", Clip> = {
   "osmo-mobile-6": { file: "osmo-mobile-6", title: "Osmo Mobile 6 · first use", duration: "5:44" },
   "osmo-mobile-se": { file: "osmo-mobile-se", title: "Osmo Mobile SE · first use", duration: "4:42" },
-  "mic-mini": { file: "mic-mini", title: "Mic Mini · mobile receiver setup", duration: "2:47", captions: "mic-mini.en.vtt" },
+  "mic-mini": {
+    file: "mic-mini-quick-setup",
+    title: "Mic Mini · pairing & settings",
+    duration: "1:45",
+    captions: "mic-mini-quick-setup.en.vtt",
+    credit: { name: "Air Photography", url: "https://www.youtube.com/watch?v=-9t4L9B8GfE" },
+  },
   "gimbal-functions": { file: "gimbal-functions", title: "Osmo Mobile 6 · gimbal functions", duration: "2:48" },
 };
 
@@ -76,6 +82,7 @@ function Video({ clip }: { clip: Clip }) {
         <span>{clip.title}</span>
         <a href={source} target="_blank" rel="noreferrer">{failed ? "Video not loading? Open video" : "Open video"} <span aria-hidden="true">↗</span></a>
       </figcaption>
+      {clip.credit && <p className={styles.videoCredit}>Selected excerpts from <a href={clip.credit.url} target="_blank" rel="noreferrer">{clip.credit.name} ↗</a></p>}
     </figure>
   );
 }
@@ -213,7 +220,7 @@ export default function FilmingGuide({ supportBookingUrl }: { supportBookingUrl:
 
       <footer className={styles.footer}>
         <span>Made for your next great tour.</span>
-        <span>Video tutorials by DJI · <a href="https://www.dji.com/support" target="_blank" rel="noreferrer">Equipment support ↗</a></span>
+        <span>Video tutorials by DJI &amp; Air Photography · <a href="https://www.dji.com/support" target="_blank" rel="noreferrer">Equipment support ↗</a></span>
       </footer>
     </div>
   );

@@ -10,7 +10,7 @@ play, use native controls, and have an open-in-new-tab fallback.
 
 ## Media
 
-The four videos were verified in the supplied Frame.io folder:
+The original four videos were verified in the supplied Frame.io folder:
 https://app.frame.io/project/d0a1f34b-cd7d-4b28-8447-79b1306bc2ef/e7ee0376-9e53-4c71-b900-b6f66ac90bbb
 
 The matching original files were already available locally in Downloads, plus
@@ -21,14 +21,30 @@ combined size (223.29 MB) match the folder. Originals remain unchanged.
 | --- | --- | --- |
 | DJI Osmo Mobile 6 SetUp.mp4 | osmo-mobile-6.mp4 | 5:44 |
 | DJI Osmo Mobile SE Gimbal.mp4 | osmo-mobile-se.mp4 | 4:42 |
-| DJI Mic Series - Mobile Receiver Tutorial.mp4 | mic-mini.mp4 | 2:47 |
+| Air Photography — NEW DJI Mic Mini Mobile Receiver (selected excerpts) | mic-mini-quick-setup.mp4 | 1:45 |
 | DJI Osmo Mobile Functions.mp4 | gimbal-functions.mp4 | 2:48 |
 
-Assets live in `public/guide/filming-setup/`: H.264/AAC MP4, 1280×720,
-CRF 26, with faststart metadata. Total video payload is approximately 53.4 MB,
-and `preload="none"` prevents downloading all clips on page load. JPEG posters
-come from the videos. English WebVTT subtitles for the microphone tutorial were
-extracted from the original MP4. Gimbal tutorials have on-screen instructions;
+On 2026-11-30, the microphone walkthrough was replaced at the user's request
+with excerpts from https://www.youtube.com/watch?v=-9t4L9B8GfE by Air Photography.
+The source title is “NEW DJI Mic Mini Mobile Receiver (Compatible with Mic 2
+and Mic 3).” The cut joins exactly these two half-open source intervals:
+
+| Source interval | Edited interval | Content |
+| --- | --- | --- |
+| 1:47–2:37 (107–157 seconds) | 0:00–0:50 | Pairing the Mic Mini |
+| 3:32–4:27 (212–267 seconds) | 0:50–1:45 | Noise reduction and DJI Mimo settings |
+
+The new asset is `mic-mini-quick-setup.mp4`: 105.000 seconds, 3,150 frames at
+30 fps, 1280×720 H.264/AAC, CRF 24, and faststart metadata. Its JPEG poster is
+from 0:13 of the edit. English YouTube auto-captions were cut to the same source
+intervals, stripped of rolling duplicate lines, and retimed into
+`mic-mini-quick-setup.en.vtt`; no cue crosses the 0:50 join. The page credits and
+links to the creator. The former `mic-mini.*` files are retained for existing
+direct links but are no longer referenced by the guide.
+
+Assets live in `public/guide/filming-setup/`. The three gimbal MP4s use H.264/AAC,
+1280×720, CRF 26, and faststart metadata. `preload="none"` prevents downloading
+all clips on page load. JPEG posters come from the videos. Gimbal tutorials have on-screen instructions;
 the short text instructions alongside each video provide an additional reading
 path. Keep these files with the route when deploying; do not replace sources
 with expiring signed Frame.io download URLs.
