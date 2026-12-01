@@ -10,7 +10,10 @@ export const metadata: Metadata = {
   description: "Event filming, editing and optional interview coverage for Campus Life & Style.",
 };
 
-export default function ClsEventProposal() {
+export default async function ClsEventProposal({ searchParams }: {
+  searchParams: Promise<{ preview?: string }>;
+}) {
+  const reviewOffer = process.env.NODE_ENV === "development" && (await searchParams).preview === "offers";
   return (
     <main className={styles.page}>
       <div className={styles.cover}>
@@ -35,8 +38,8 @@ export default function ClsEventProposal() {
               <p>We’ll film the room before guests arrive, then capture greetings, candid moments and the toasts Lauren flags on the evening’s schedule.</p>
             </article>
             <article className={styles.option}>
-              <h3>The party recap</h3>
-              <p>The edited film brings those moments together for the CLS team to share. With the interview add-on, guests can also record a short year-end message in a lit, miked setup.</p>
+              <h3>The party film</h3>
+              <p>The standard edit brings the evening’s highlights together in a party recap. With the optional documentary edit, we’ll build the film around the team’s own words, weaving audio from the toasts through candid scenes. With the interview add-on, guests can also share a year-end reflection on camera.</p>
             </article>
           </div>
           <aside className={styles.sample} aria-labelledby="sample-title">
@@ -44,7 +47,7 @@ export default function ClsEventProposal() {
             <SampleFilms clsOnly />
           </aside>
         </section>
-        <EventQuote />
+        <EventQuote draftOffer={reviewOffer ? { videographer: 1299, interviewSetup: 150, documentaryEdit: 100, reelEdit: 150 } : undefined} />
       </div>
     </main>
   );
