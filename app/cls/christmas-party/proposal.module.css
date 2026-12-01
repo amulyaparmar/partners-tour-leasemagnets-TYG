@@ -29,9 +29,18 @@
 .signHeading { margin-top: 40px; }
 .total { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 22px; background: #edf3ed; font-size: 18px; border-radius: 8px; }
 .total strong { font-size: 28px; }
+.workLink, .creativeWork a { text-decoration: underline; text-underline-offset: 3px; }
+.workLink { display: inline-block; margin-bottom: 18px; }
+.creativeWork { margin-top: 56px; padding-top: 30px; border-top: 2px solid #18362e; scroll-margin-top: 24px; }
+.filmGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; margin-block: 24px; }
+.filmGrid iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #171717; }
+.filmGrid figcaption { margin-top: 8px; display: flex; align-items: baseline; gap: 12px; }
+.filmGrid figcaption a { font-weight: 600; }
+.filmGrid figcaption span { color: #526258; font-size: 14px; }
 @media (max-width: 740px) {
   .wrap { width: 90%; }
   .content { grid-template-columns: 1fr; }
+  .filmGrid { grid-template-columns: 1fr; }
   .rates { grid-template-columns: 1fr; }
   .rates > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; }
 }
@@ -42,7 +51,7 @@
   .hero { padding: 10px 0; }
   .hero h1 { font-size: 36px; }
   .hero > p:first-child, .intro { color: black; }
-  .header, .sample, .quote > button { display: none; }
+  .header, .sample, .quote > button, .workLink, .creativeWork { display: none; }
   .content { display: block; padding: 20px 0; }
   .addOn, .total { break-inside: avoid; }
 }

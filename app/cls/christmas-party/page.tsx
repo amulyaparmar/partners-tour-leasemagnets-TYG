@@ -5,6 +5,14 @@ import { EventQuote } from "./event-quote";
 import holidayLogo from "./holiday-logo.png";
 import styles from "./proposal.module.css";
 
+const creativeFilms = [
+  { title: "BRUNS", id: "926839356", hash: "74949a395d" },
+  { title: "N+1", id: "955212251" },
+  { title: "Montessori x Washington DC", id: "1185269698", hash: "9a07cb6db1" },
+  { title: "Aermec SpA", id: "926839306", hash: "0a3c80d6d0" },
+  { title: "MANGO", id: "926933476", hash: "2453e11941", favorite: true },
+];
+
 export const metadata: Metadata = {
   title: "CLS Christmas Party · Event film proposal",
   description: "Event filming, editing and optional interview coverage for Campus Life & Style.",
@@ -45,6 +53,30 @@ export default function ClsEventProposal() {
           </aside>
         </section>
         <EventQuote />
+        <section className={styles.creativeWork} id="creative-work" aria-labelledby="creative-work-title">
+          <h2 id="creative-work-title">Filmed and edited by Katya Gimro</h2>
+          <div className={styles.filmGrid}>
+            {creativeFilms.map(({ title, id, hash, favorite }) => (
+              <figure key={id}>
+                <iframe
+                  title={title + " — Vimeo player"}
+                  src={`https://player.vimeo.com/video/${id}${hash ? "?h=" + hash : ""}`}
+                  loading="lazy"
+                  allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+                <figcaption>
+                  <a href={`https://vimeo.com/${id}${hash ? "/" + hash : ""}`} target="_blank" rel="noopener noreferrer">
+                    {title}
+                  </a>
+                  {favorite && <span>♥ A favorite</span>}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <a href="#quote">Back to the quote ↑</a>
+        </section>
       </div>
     </main>
   );

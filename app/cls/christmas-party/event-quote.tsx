@@ -66,6 +66,7 @@ export function EventQuote() {
     <section className={styles.quote} id="quote" aria-labelledby="quote-title">
       <h2 id="quote-title">Christmas party quote</h2>
       <p>Pricing covers one December 2026 party. Lauren and LeaseMagnets will confirm the date, venue, filming hours and delivery schedule before booking.</p>
+      <a className={styles.workLink} href="#creative-work">See work filmed and edited by Katya Gimro ↓</a>
       <dl className={styles.rates}>
         <div>
           <dt>{sampleLink("Premier documentary videographer")} + base reel edit</dt>
