@@ -54,7 +54,7 @@ export default function ClsEventProposal() {
         </section>
         <EventQuote />
         <section className={styles.creativeWork} id="creative-work" aria-labelledby="creative-work-title">
-          <h2 id="creative-work-title">Filmed and edited by Katya Gimro</h2>
+          <h2 id="creative-work-title">Filmed and co-edited by the suggested videographer</h2>
           <div className={styles.filmGrid}>
             {creativeFilms.map(({ title, id, hash, favorite }) => (
               <figure key={id}>
