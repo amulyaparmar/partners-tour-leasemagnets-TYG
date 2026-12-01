@@ -10,10 +10,7 @@ export const metadata: Metadata = {
   description: "Event filming, editing and optional interview coverage for Campus Life & Style.",
 };
 
-export default async function ClsEventProposal({ searchParams }: {
-  searchParams: Promise<{ preview?: string }>;
-}) {
-  const reviewOffer = process.env.NODE_ENV === "development" && (await searchParams).preview === "offers";
+export default function ClsEventProposal() {
   return (
     <main className={styles.page}>
       <div className={styles.cover}>
@@ -47,7 +44,7 @@ export default async function ClsEventProposal({ searchParams }: {
             <SampleFilms clsOnly />
           </aside>
         </section>
-        <EventQuote draftOffer={reviewOffer ? { videographer: 1299, interviewSetup: 150, documentaryEdit: 100, reelEdit: 150 } : undefined} />
+        <EventQuote />
       </div>
     </main>
   );
