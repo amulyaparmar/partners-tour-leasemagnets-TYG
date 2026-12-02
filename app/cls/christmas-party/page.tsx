@@ -5,10 +5,21 @@ import { EventQuote } from "./event-quote";
 import holidayLogo from "./holiday-logo.png";
 import styles from "./proposal.module.css";
 
-const creativeFilms = [
+type Film = { title: string; id: string; hash?: string; favorite?: boolean };
+
+const montessori = { title: "Montessori x Washington DC", id: "1185269698", hash: "9a07cb6db1" };
+
+const featuredFilms: Film[] = [
+  montessori,
+  { title: "Coachella", id: "1102625123", hash: "0f28213a8e" },
+  { title: "TECHTALIA 2025", id: "1164004635", hash: "1b4b75584f" },
+  { title: "Tomorrowland", id: "1102626031", hash: "1cc1068d05" },
+];
+
+const creativeFilms: Film[] = [
   { title: "BRUNS", id: "926839356", hash: "74949a395d" },
   { title: "N+1", id: "955212251" },
-  { title: "Montessori x Washington DC", id: "1185269698", hash: "9a07cb6db1" },
+  montessori,
   { title: "Aermec SpA", id: "926839306", hash: "0a3c80d6d0" },
   { title: "MANGO", id: "926933476", hash: "2453e11941", favorite: true },
 ];
@@ -17,6 +28,31 @@ export const metadata: Metadata = {
   title: "CLS Christmas Party · Event film proposal",
   description: "Event filming, editing and optional interview coverage for Campus Life & Style.",
 };
+
+function FilmGrid({ films }: { films: Film[] }) {
+  return (
+    <div className={styles.filmGrid}>
+      {films.map(({ title, id, hash, favorite }) => (
+        <figure key={id}>
+          <iframe
+            title={title + " — Vimeo player"}
+            src={`https://player.vimeo.com/video/${id}${hash ? "?h=" + hash : ""}`}
+            loading="lazy"
+            allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+          <figcaption>
+            <a href={`https://vimeo.com/${id}${hash ? "/" + hash : ""}`} target="_blank" rel="noopener noreferrer">
+              {title}
+            </a>
+            {favorite && <span>♥ A favorite</span>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
 
 export default function ClsEventProposal() {
   return (
@@ -35,6 +71,10 @@ export default function ClsEventProposal() {
         </div>
       </div>
       <div className={styles.wrap}>
+        <section className={styles.featuredFilms} id="featured-films" aria-labelledby="featured-films-title">
+          <h2 id="featured-films-title">Featured films</h2>
+          <FilmGrid films={featuredFilms} />
+        </section>
         <section className={styles.content} aria-labelledby="coverage-title">
           <div>
             <h2 id="coverage-title">Filming the December party</h2>
@@ -55,26 +95,7 @@ export default function ClsEventProposal() {
         <EventQuote />
         <section className={styles.creativeWork} id="creative-work" aria-labelledby="creative-work-title">
           <h2 id="creative-work-title">Filmed and co-edited by the suggested videographer</h2>
-          <div className={styles.filmGrid}>
-            {creativeFilms.map(({ title, id, hash, favorite }) => (
-              <figure key={id}>
-                <iframe
-                  title={title + " — Vimeo player"}
-                  src={`https://player.vimeo.com/video/${id}${hash ? "?h=" + hash : ""}`}
-                  loading="lazy"
-                  allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                />
-                <figcaption>
-                  <a href={`https://vimeo.com/${id}${hash ? "/" + hash : ""}`} target="_blank" rel="noopener noreferrer">
-                    {title}
-                  </a>
-                  {favorite && <span>♥ A favorite</span>}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <FilmGrid films={creativeFilms} />
           <a href="#quote">Back to the quote ↑</a>
         </section>
       </div>
