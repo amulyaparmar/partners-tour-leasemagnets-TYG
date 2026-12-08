@@ -22,16 +22,39 @@ export default function RedRoadCommonsProposal() {
         <header className={paper.masthead}>
           <span className={styles.brand}>LeaseMagnets</span>
           <nav aria-label="Proposal sections" className="flex flex-wrap gap-x-5 gap-y-1">
+            <a href="#sample-tours">Sample guided tours ↓</a>
             <a href="#strategy">Leasing strategy ↓</a>
             <a href="#agreement">Review agreement ↓</a>
           </nav>
         </header>
         <header className={paper.cover}>
-          <p>Prepared for Highmark Residential · South Miami, FL</p>
-          <h1 id="proposal-title">Red Road Commons</h1>
-          <h2>Guided tour production agreement</h2>
-          <p>Let students tour a home with a future roommate, see where they’d study or spend a Saturday, and follow the route to the University of Miami.</p>
-          <a href={neighborhoodTour}>Open the original Red Road Commons tour ↗</a>
+          <div>
+            <p className={paper.eyebrow}>Production proposal · South Miami, FL</p>
+            <h1 id="proposal-title">Red Road Commons</h1>
+            <h2>Guided tour production agreement</h2>
+            <p className={paper.lede}>A Red Road leasing team member will take students from a model apartment to the study spaces, pool, and route to the University of Miami. Students and their future roommates can watch together and jump to the chapter that answers their next question.</p>
+            <dl className={paper.meta}>
+              <div><dt>Prepared for</dt><dd>Highmark Residential</dd></div>
+              <div><dt>Prepared by</dt><dd>LeaseMagnets, Inc.</dd></div>
+              <div><dt>Proposed deliverable</dt><dd>One host-led tour in three chapters</dd></div>
+            </dl>
+            <p className={paper.coverLinks}>
+              <a href={neighborhoodTour}>Open the original Red Road Commons tour ↗</a>
+            </p>
+          </div>
+          <div className={paper.coverPhotos}>
+            <figure className={paper.photoMain}>
+              <span className={paper.frame}>
+                <Image src="/proposals/highmark/red-road-commons/property-exterior.jpg" alt="Exterior of Red Road Commons" fill priority sizes="(min-width: 768px) 62vw, 92vw" />
+              </span>
+            </figure>
+            <figure className={paper.photoSide}>
+              <span className={paper.frame}>
+                <Image src="/proposals/highmark/red-road-commons/property-pool.jpg" alt="Pool at Red Road Commons" fill sizes="(min-width: 768px) 30vw, 92vw" />
+              </span>
+              <figcaption>The pool courtyard at Red Road Commons</figcaption>
+            </figure>
+          </div>
         </header>
         <TourPlayer />
       </article>
