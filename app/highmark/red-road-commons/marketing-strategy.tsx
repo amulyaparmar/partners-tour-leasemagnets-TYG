@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ConversionAndAds } from "./conversion-and-ads";
 import paper from "./agreement.module.css";
 
 const evidence = [
@@ -40,13 +41,16 @@ export function MarketingStrategy({ neighborhoodTour }: { neighborhoodTour: stri
         </div>
         <div>
           <dt>Run tour footage as YouTube and Meta ads</dt>
-          <dd>Give Highmark’s advertising agency short cuts from the floor-plan and campus-route chapters. Test them against current ads on cost per click, then compare how many of those clicks lead to a tour booking.</dd>
+          <dd>Give Highmark’s advertising agency short cuts from the floor-plan and campus-route chapters. Test them against current ads on cost per click, then compare how many of those clicks lead to a tour booking.
+            <p><a href="#conversion-and-ads">Explore verified lead capture and campaign results ↓</a></p>
+          </dd>
         </div>
         <div>
           <dt>Monitor ad spend and competing properties</dt>
           <dd>Connect the LeaseMagnets AI marketing harness to Ads Manager. Review spend, cost per click, and tour bookings alongside competitors’ search visibility so Highmark and its agency can decide which campaigns to adjust.</dd>
         </div>
       </dl>
+      <ConversionAndAds />
       <section aria-labelledby="stone-avenue-title">
         <h3 id="stone-avenue-title">How Stone Avenue Standard reached students in Tucson</h3>
         <p>LeaseMagnets led the property’s answer-engine and generative-search strategy. Our team tracked Stone Avenue Standard moving from positions 12–15 to #1 for “top student housing apartments in Tucson.” The property also reached students on YouTube through its welcome video and apartment walkthroughs.</p>
