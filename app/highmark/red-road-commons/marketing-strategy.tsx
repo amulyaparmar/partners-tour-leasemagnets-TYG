@@ -22,7 +22,10 @@ const evidence = [
 export function MarketingStrategy({ neighborhoodTour }: { neighborhoodTour: string }) {
   return (
     <section id="strategy" aria-labelledby="strategy-title" className={`${paper.sheet} ${paper.strategy}`}>
-      <h2 id="strategy-title" className={paper.title}>Leasing strategy for Red Road Commons</h2>
+      <header className={paper.sectionBanner}>
+        <Image src="/proposals/highmark/red-road-commons/property-pool.jpg" alt="Pool deck and apartments at Red Road Commons" fill sizes="(min-width: 1088px) 1088px, 100vw" />
+        <div><p className={paper.kicker}>Highmark Residential</p><h2 id="strategy-title">Leasing strategy</h2></div>
+      </header>
       <p>Help University of Miami students find Red Road Commons, explore a floor plan, and book a visit. We recommend five changes alongside the guided tour.</p>
       <dl className={paper.recommendations}>
         <div>
