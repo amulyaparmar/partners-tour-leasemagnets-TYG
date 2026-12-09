@@ -17,7 +17,7 @@ export const videoViewAllowance = "5,000 views on YouTube Ads or 4,500 views on 
 export const softwareServices = [
   { id: "leasing-agent", label: "Video-first Virtual Leasing Agent", price: 200 },
   { id: "neighborhood", label: "Neighborhood Tours with interactive map", price: 50 },
-  { id: "video-views", label: "Targeted or retargeted video views", detail: videoViewAllowance, price: 150 },
+  { id: "video-views", label: "Targeted or retargeted managed video ads done for you", detail: videoViewAllowance, price: 150 },
   { id: "instagram", label: "LeaseMagnets Instagram embed", price: 25 },
 ] as const;
 export type SoftwareServiceId = (typeof softwareServices)[number]["id"];
