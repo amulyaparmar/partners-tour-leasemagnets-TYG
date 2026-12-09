@@ -99,6 +99,13 @@
 .itemHead h3 { font-size: clamp(1.3rem, 2.8vw, 1.8rem); font-weight: 650; letter-spacing: -.035em; }
 .itemHead > a { font-size: clamp(.92rem, 1.8vw, 1.15rem); text-align: right; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
 .itemList article > p { max-width: 65ch; margin: 6px 0 12px; line-height: 1.55; }
+.productionSamples { margin-block: 16px; }
+.productionSamples .linkGroup { margin-top: 6px; }
+.productionSamples .player { margin-top: 14px; }
+.neighborhoodMap { margin-top: 22px; }
+.neighborhoodMap figcaption { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 8px; }
+.neighborhoodMap figcaption a { font-size: .9rem; text-decoration: underline; text-underline-offset: 4px; }
+.neighborhoodMap iframe { display: block; width: 100%; height: clamp(22rem, 52vw, 32rem); border: 1px solid #cfd7dd; border-radius: 12px; }
 .investment { border-top: 1px solid var(--ink); margin-top: clamp(32px, 5vw, 56px); }
 .selfFilm a { text-decoration: underline; text-underline-offset: 3px; }
 .budget { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(18px, 4vw, 42px); align-items: start; margin-top: 24px; }

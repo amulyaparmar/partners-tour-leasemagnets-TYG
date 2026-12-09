@@ -4,6 +4,15 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import paper from "./agreement.module.css";
 
+const universityTrails = {
+  name: "University Trails",
+  location: "Ann Arbor, MI",
+  alias: "universitytrails",
+  screen: "intro.main",
+  sharePath: "v3/@universitytrails",
+  preview: "/proposals/highmark/red-road-commons/university-trails-host",
+};
+
 const sampleTours = [
   {
     name: "Astoria",
@@ -29,14 +38,7 @@ const sampleTours = [
     sharePath: "v3/@nineeast33rd",
     preview: "/proposals/highmark/red-road-commons/nine-east-33rd-host",
   },
-  {
-    name: "University Trails",
-    location: "Ann Arbor, MI",
-    alias: "universitytrails",
-    screen: "intro.main",
-    sharePath: "v3/@universitytrails",
-    preview: "/proposals/highmark/red-road-commons/university-trails-host",
-  },
+  universityTrails,
 ];
 
 function miniTourUrl(tour: typeof sampleTours[number]) {
@@ -49,6 +51,42 @@ function miniTourUrl(tour: typeof sampleTours[number]) {
     instructions: "false",
   });
   return "https://maximize.tour.video/?" + params;
+}
+
+export function UniversityTrailsSamples({ actorFee }: { actorFee: string }) {
+  const [screen, setScreen] = useState<string | null>(null);
+  const trigger = useRef<HTMLAnchorElement | null>(null);
+  const samples = [
+    { screen: "floor_plans.main", label: "Floor-plan tour without an actor" },
+    { screen: universityTrails.screen, label: `Welcome tour with an actor (+${actorFee})` },
+  ];
+  const selected = samples.find(sample => sample.screen === screen);
+
+  return <div className={paper.productionSamples}>
+    <strong>Compare University Trails samples</strong>
+    <div className={paper.linkGroup}>
+      {samples.map(sample => <a key={sample.screen}
+        href={`https://tour.video/${universityTrails.sharePath}?screen=${sample.screen}`}
+        aria-controls="university-trails-sample" aria-expanded={screen === sample.screen}
+        onClick={event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          trigger.current = event.currentTarget;
+          setScreen(sample.screen);
+        }}>{sample.label}</a>)}
+    </div>
+    <div id="university-trails-sample">
+      {selected && <div className={paper.player}>
+        <header><strong>{selected.label}</strong><button type="button" onClick={() => {
+          setScreen(null);
+          trigger.current?.focus();
+        }}>Close sample</button></header>
+        <iframe key={selected.screen} title={`University Trails · ${selected.label}`}
+          src={miniTourUrl({ ...universityTrails, screen: selected.screen })}
+          allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
+      </div>}
+    </div>
+  </div>;
 }
 
 export function TourPlayer() {
