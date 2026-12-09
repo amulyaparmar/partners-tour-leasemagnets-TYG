@@ -84,7 +84,7 @@ export default function RedRoadCommonsProposal() {
             </article>
             <article>
               <div className={paper.itemHead}><h3>Managed Video Ads</h3><a href="#investment">View pricing ↓</a></div>
-              <p>The website package includes {videoViewAllowance}. We’ll prepare the ads and manage retargeting so a student who watched the tour can see a follow-up clip with a link back to floor plans or a visit booking.</p>
+              <p>The website package includes {videoViewAllowance} per month. We’ll prepare the ads and manage retargeting so a student who watched the tour can see a follow-up clip with a link back to floor plans or a visit booking.</p>
               <div className={paper.linkGroup}><a href="#video-ads">Compare campaign results ↓</a></div>
             </article>
             <article>
@@ -103,7 +103,7 @@ export default function RedRoadCommonsProposal() {
               <ProductionChecklist />
               <ConfigurationChecklist neighborhoodTour={neighborhoodTour} showPreview />
               <dl className={paper.ledger}>
-                <div><dt>Optional boosted video ad spend<br /><small>YouTube and Meta</small></dt><dd>From {minimumAdBudget}<br /><small>{recommendedAdBudget} recommended</small></dd></div>
+                <div><dt>Optional additional video ad spend<br /><small>YouTube and Meta · 0% agency fee with LeaseMagnets Full Suite</small></dt><dd>From {minimumAdBudget}<br /><small>{recommendedAdBudget} recommended</small></dd></div>
               </dl>
             </div>
             <div className={paper.total}>
@@ -112,7 +112,7 @@ export default function RedRoadCommonsProposal() {
               <div>After the included first year, your selected services total <b><RenewalTotal /></b> if you renew.</div>
             </div>
           </div>
-          <p className={paper.pricingNote}>The full boosted ad budget goes to YouTube and Meta video placements while campaigns run. <a href="#agreement">Review the agreement ↓</a></p>
+          <p className={paper.pricingNote}><a href="#agreement">Review the agreement ↓</a></p>
         </section>
       </article>
       <MarketingStrategy neighborhoodTour={neighborhoodTour} />
@@ -153,11 +153,11 @@ export default function RedRoadCommonsProposal() {
           <dl>
             <div><dt>Filming</dt><dd>Highmark will select the model and neighborhood stops and arrange access. Highmark’s team films the three chapters with self-setup. If Highmark selects the videographer upgrade, LeaseMagnets provides a professional to film them. LeaseMagnets edits the tour. Both teams will confirm the filming format, shot list, and dates in writing.</dd></div>
             <div><dt>Website and tours</dt><dd>The LeaseMagnets website includes local SEO/GEO optimization and a LeaseMagnets blog. LeaseMagnets will connect the neighborhood map and interactive tour to the video-first leasing agent and cross-post short tour videos to YouTube Shorts and TikTok.</dd></div>
-            <div><dt>Managed Video Ads</dt><dd>Either the software or the website includes {videoViewAllowance}. With the website, LeaseMagnets will also prepare the ads and manage retargeting for tour viewers.</dd></div>
+            <div><dt>Managed Video Ads</dt><dd>LeaseMagnets Full Suite and the LeaseMagnets website each include the same monthly allowance of {videoViewAllowance}. With the website, LeaseMagnets will also prepare the ads and manage retargeting for tour viewers.</dd></div>
             <div><dt>Production fee</dt><dd>Standard Tour Self-Setup costs {productionFee} one time. The optional professional videographer adds {videographerFee}, and the optional professional actor adds {actorFee}. Each selected upgrade is charged once.</dd></div>
             <div><dt>Website photography</dt><dd>LeaseMagnets can replace the stock photos on Highmark’s existing site with high-quality photos of Red Road Commons for {websitePhotoFee} one time. If Highmark uses the LeaseMagnets website, this work is included at no additional charge.</dd></div>
-            <div><dt>Optional boosted video ad spend</dt><dd>Highmark may add a separate YouTube and Meta media budget starting at {minimumAdBudget}. We recommend {recommendedAdBudget} while boosted campaigns run.</dd></div>
-            <div><dt>After year one</dt><dd>Both the {dollars(monthlyPrices.website)}/month website and the {dollars(monthlyPrices.software)}/month software include the Virtual Leasing Agent, Neighborhood Tours, video views and Instagram embed. Highmark can also choose these services individually at the rates below. Monthly billing begins only if Highmark chooses to renew.</dd></div>
+            <div><dt>Optional additional video ad spend</dt><dd>Highmark may add a separate YouTube and Meta media budget starting at {minimumAdBudget}. We recommend {recommendedAdBudget}. With LeaseMagnets Full Suite, the agency fee on this spend is 0%.</dd></div>
+            <div><dt>After year one</dt><dd>LeaseMagnets Full Suite costs {dollars(monthlyPrices.software)}/month and the website costs {dollars(monthlyPrices.website)}/month. Either includes the Virtual Leasing Agent, Neighborhood Tours, video views and Instagram embed. Highmark can also choose these services individually at the rates below. Monthly billing begins only if Highmark chooses to renew.</dd></div>
           </dl>
         </section>
         <ScopeApproval neighborhoodTour={neighborhoodTour} />

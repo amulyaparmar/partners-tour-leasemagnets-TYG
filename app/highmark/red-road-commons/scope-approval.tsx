@@ -69,22 +69,29 @@ export function ConfigurationChecklist({ neighborhoodTour, showPreview = false }
       <p>First year included. Select services to see your monthly price if you renew.</p>
       <label>
         <input type="checkbox" checked={software} disabled={signed} onChange={e => setSoftware(e.target.checked)} />
-        <span>LeaseMagnets video tour software</span>
+        <span>LeaseMagnets Full Suite</span>
         <b>{dollars(monthlyPrices.software)}/mo</b>
       </label>
-      {showPreview && <TourBubblePreview />}
       <label>
         <input type="checkbox" checked={website} disabled={signed} onChange={e => setWebsite(e.target.checked)} />
         <span>LeaseMagnets website</span><b>{dollars(monthlyPrices.website)}/mo</b>
       </label>
-      <fieldset className={paper.softwareServices} disabled={signed || servicesIncluded}>
+      <fieldset className={paper.softwareServices}>
         <legend>{servicesIncluded ? "Included leasing services" : "Choose standalone services"}</legend>
         {softwareServices.map(service => (
-          <label key={service.id}>
-            <input type="checkbox" checked={servicesIncluded || standalone.includes(service.id)} onChange={() => toggleStandalone(service.id)} />
-            <span>{service.label}{servicesIncluded && <small>{dollars(service.price)}/mo standalone</small>}</span>
-            <b>{servicesIncluded ? "Included" : `${dollars(service.price)}/mo`}</b>
-          </label>
+          <div key={service.id}>
+            <label>
+              <input type="checkbox" disabled={signed || servicesIncluded} checked={servicesIncluded || standalone.includes(service.id)} onChange={() => toggleStandalone(service.id)} />
+              <span>
+                {service.label}
+                {"detail" in service
+                  ? <small>{service.detail} per month</small>
+                  : servicesIncluded && <small>{dollars(service.price)}/mo standalone</small>}
+              </span>
+              <b>{servicesIncluded ? "Included" : `${dollars(service.price)}/mo`}</b>
+            </label>
+            {showPreview && service.id === "leasing-agent" && <TourBubblePreview />}
+          </div>
         ))}
       </fieldset>
       <div className={paper.linkGroup}>
