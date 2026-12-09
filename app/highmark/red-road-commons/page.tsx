@@ -15,6 +15,7 @@ const propertySite = "https://main-thread-red-road-commons.vercel.app/";
 const assets = "/proposals/highmark/red-road-commons";
 const packageFee = "$4,000";
 const continuationRate = "$200/month";
+const videoAdBudget = "$300/month";
 
 const neighborhoodTour = "https://nearby.tour.new/?publishedStory=6711c1fb-9cd9-4331-b414-4f8ac930e044";
 
@@ -63,8 +64,8 @@ export default function RedRoadCommonsProposal() {
               <div className={paper.linkGroup}><a href="#verified-leads">See phone verification ↓</a><a href="https://www.astoriadenton.com/">Visit Astoria ↗</a></div>
             </article>
             <article>
-              <div className={paper.itemHead}><h3>Short video ads</h3><a href="#investment">Included</a></div>
-              <p>We’ll cut the tour footage into spots for YouTube and Meta. Highmark’s agency can compare a roommate-layout clip with a campus-route clip and track which one leads to visits.</p>
+              <div className={paper.itemHead}><h3>Pre-built video ads with built-in retargeting</h3><a href="#investment">Setup included</a></div>
+              <p>We’ll cut the tour into YouTube and Meta video ads and set up retargeting. A student who watched the tour can see a follow-up clip with a link back to floor plans or a visit booking.</p>
               <div className={paper.linkGroup}><a href="#video-ads">Compare campaign results ↓</a></div>
             </article>
             <article>
@@ -81,9 +82,10 @@ export default function RedRoadCommonsProposal() {
           <div className={paper.budget}>
             <dl className={paper.ledger}>
               <div><dt>Professional actor, tour shoot and edit</dt><dd>Included</dd></div>
-              <div><dt>Video ads for YouTube and Meta</dt><dd>Included</dd></div>
+              <div><dt>Pre-built video ads with built-in retargeting</dt><dd>Included</dd></div>
               <div><dt>Property website and SEO/GEO boost</dt><dd>Included</dd></div>
               <div><dt>Tour software · year one</dt><dd>$0 additional</dd></div>
+              <div><dt>Video ad spend · YouTube and Meta</dt><dd>{videoAdBudget}</dd></div>
             </dl>
             <div className={paper.total}>
               <span>Complete launch package</span>
@@ -91,7 +93,7 @@ export default function RedRoadCommonsProposal() {
               <div>After year one, software continuation is optional and recommended at <b>{continuationRate}</b>.</div>
             </div>
           </div>
-          <p className={paper.pricingNote}>The package covers ad production. Highmark can set a separate media budget with its agency. <a href="#agreement">Review the agreement ↓</a></p>
+          <p className={paper.pricingNote}>The full {videoAdBudget} media budget goes to video ad placements while campaigns run. <a href="#agreement">Review the agreement ↓</a></p>
         </section>
       </article>
       <MarketingStrategy neighborhoodTour={neighborhoodTour} />
@@ -131,9 +133,10 @@ export default function RedRoadCommonsProposal() {
           <h3 id="terms-title">Production terms</h3>
           <dl>
             <div><dt>Filming</dt><dd>Highmark will select the model and neighborhood stops and arrange access. LeaseMagnets will provide the actor, film the three chapters, and edit the guided tour. Both teams will confirm the shot list and dates in writing.</dd></div>
-            <div><dt>Launch deliverables</dt><dd>LeaseMagnets will cut video ads from the tour, build the Red Road Commons website with the video leasing agent, and optimize local housing content for search and AI discovery.</dd></div>
+            <div><dt>Launch deliverables</dt><dd>LeaseMagnets will deliver pre-built YouTube and Meta video ads, set up retargeting for tour viewers, build the Red Road Commons website with the video leasing agent, and optimize local housing content for search and AI discovery.</dd></div>
             <div><dt>Package fee</dt><dd>{packageFee} one time, including the professional actor, tour production, video ads, website, SEO/GEO boost, and the first year of software.</dd></div>
-            <div><dt>After year one</dt><dd>Highmark may continue the software for {continuationRate}. We recommend continuing. Monthly billing begins only if Highmark chooses this option after year one.</dd></div>
+            <div><dt>Video ad spend</dt><dd>Highmark budgets {videoAdBudget} in addition to the launch fee while campaigns run. The entire media budget funds video ad placements on YouTube and Meta.</dd></div>
+            <div><dt>After year one</dt><dd>Highmark may continue the software for {continuationRate}. We recommend continuing. Software billing begins only if Highmark chooses this option after year one.</dd></div>
           </dl>
         </section>
         <ScopeApproval packageFee={packageFee} />
