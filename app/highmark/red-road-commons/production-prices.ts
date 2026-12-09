@@ -2,10 +2,15 @@ export const productionPrices = {
   selfSetup: 800,
   videographer: 1750,
   actor: 1500,
-  lifestyleMedia: 1000,
+  lifestyleMedia: 800,
+  serverTracking: 500,
 };
 
 export const lifestyleMediaLabel = "LeaseMagnets AI media upgrades & Lifestyle videos";
+export const websiteUpgrades = [
+  { id: "lifestyleMedia", label: lifestyleMediaLabel },
+  { id: "serverTracking", label: "Server-side conversion tracking" },
+] as const;
 export const monthlyPrices = { software: 300, website: 50 };
 export const websitePhotoFee = "$1,000";
 export const videoViewAllowance = "5,000 views on YouTube Ads or 4,500 views on Meta Ads";

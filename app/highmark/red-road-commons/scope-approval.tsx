@@ -5,13 +5,13 @@ import { Signatory } from "../../forum/launch-video/proposal";
 import styles from "../../forum/launch-video/proposal.module.css";
 import { NeighborhoodDemoLink } from "./neighborhood-demo";
 import paper from "./agreement.module.css";
-import { dollars, lifestyleMediaLabel, monthlyPrices, productionPrices, softwareServices, websitePhotoFee, type SoftwareServiceId } from "./production-prices";
+import { dollars, monthlyPrices, productionPrices, softwareServices, websitePhotoFee, websiteUpgrades, type SoftwareServiceId } from "./production-prices";
 import { TourBubblePreview } from "./tour-bubble-preview";
 
 function useQuoteState() {
   const [videographer, setVideographer] = useState(false);
   const [actor, setActor] = useState(false);
-  const [lifestyleMedia, setLifestyleMedia] = useState(false);
+  const [selectedUpgrades, setSelectedUpgrades] = useState({ lifestyleMedia: false, serverTracking: false });
   const [software, setSoftware] = useState(true);
   const [website, setWebsite] = useState(true);
   const [standalone, setStandalone] = useState<SoftwareServiceId[]>([]);
@@ -19,7 +19,7 @@ function useQuoteState() {
   const total = productionPrices.selfSetup
     + (videographer ? productionPrices.videographer : 0)
     + (actor ? productionPrices.actor : 0)
-    + (lifestyleMedia && !website ? productionPrices.lifestyleMedia : 0);
+    + (website ? 0 : websiteUpgrades.reduce((sum, { id }) => sum + (selectedUpgrades[id] ? productionPrices[id] : 0), 0));
   const standaloneTotal = softwareServices.reduce(
     (sum, service) => sum + (standalone.includes(service.id) ? service.price : 0), 0
   );
@@ -31,7 +31,7 @@ function useQuoteState() {
     setStandalone(selected => selected.includes(id) ? selected.filter(item => item !== id) : [...selected, id]);
   }
   return {
-    videographer, setVideographer, actor, setActor, lifestyleMedia, setLifestyleMedia, total,
+    videographer, setVideographer, actor, setActor, selectedUpgrades, setSelectedUpgrades, total,
     software, setSoftware, website, setWebsite, servicesIncluded, standalone, toggleStandalone, monthlyTotal, signed, setSigned,
   };
 }
@@ -56,11 +56,18 @@ export function ProductionChecklist() {
     <label><input type="checkbox" checked disabled /><span>Standard Tour Self-Setup</span><b>{dollars(productionPrices.selfSetup)}</b></label>
     <label><input type="checkbox" checked={quote.videographer} onChange={e => quote.setVideographer(e.target.checked)} /><span>Pro videographer upgrade</span><b>+{dollars(productionPrices.videographer)}</b></label>
     <label><input type="checkbox" checked={quote.actor} onChange={e => quote.setActor(e.target.checked)} /><span>Pro actor</span><b>+{dollars(productionPrices.actor)}</b></label>
-    <label>
-      <input type="checkbox" checked={quote.website || quote.lifestyleMedia} disabled={quote.website} onChange={e => quote.setLifestyleMedia(e.target.checked)} />
-      <span>{lifestyleMediaLabel}</span>
-      <b>{quote.website ? "Included with website" : `+${dollars(productionPrices.lifestyleMedia)}`}</b>
-    </label>
+    {websiteUpgrades.map(({ id, label }) => (
+      <label key={id}>
+        <input type="checkbox" checked={quote.website || quote.selectedUpgrades[id]} disabled={quote.website}
+          onChange={e => {
+            const checked = e.target.checked;
+            quote.setSelectedUpgrades(current => ({ ...current, [id]: checked }));
+          }}
+        />
+        <span>{label}</span>
+        <b>{quote.website ? "Included with website" : `+${dollars(productionPrices[id])}`}</b>
+      </label>
+    ))}
   </fieldset>;
 }
 
@@ -111,10 +118,11 @@ export function ConfigurationChecklist({ showPreview = false }: { showPreview?: 
           <ul>
             <li>Managed Video Ads with retargeting on YouTube and Meta</li>
             <li>Property website with local SEO/GEO optimization</li>
-            <li>LeaseMagnets SEO/GEO-optimized blog</li>
-            <li>Short tour videos cross-posted to YouTube Shorts and TikTok</li>
+            <li>SEO/GEO blog posts written and published by LeaseMagnets</li>
+            <li>Automatic posting to the property’s YouTube channel, YouTube Shorts, and TikTok</li>
             <li>Replace website stock photos with Red Road Commons photography</li>
             <li>AI media upgrades and lifestyle videos</li>
+            <li>Server-side conversion tracking</li>
           </ul>
         </div>
       ) : <p>Optional stock-photo replacement on Highmark’s existing website costs {websitePhotoFee} one time.</p>}
