@@ -5,19 +5,16 @@ import { MarketingStrategy } from "./marketing-strategy";
 import { ScopeApproval } from "./scope-approval";
 import paper from "./agreement.module.css";
 
-
 export const metadata: Metadata = {
   title: "Red Road Commons · Guided tour production agreement for Highmark",
-  description: "A guided tour production agreement for Red Road Commons in South Miami, with interactive tours, a filming scope, and signature blocks.",
+  description: "An actor-led tour, video ads, website, and SEO/GEO launch package for Red Road Commons, with interactive samples, pricing, and an agreement.",
   robots: { index: false, follow: false },
 };
 
 const propertySite = "https://main-thread-red-road-commons.vercel.app/";
 const assets = "/proposals/highmark/red-road-commons";
-const productionBudget = 4500;
-const actorBudget = 3000;
-const agentMonthly = 300;
-const usd = (amount: number) => "$" + amount.toLocaleString("en-US");
+const packageFee = "$4,000";
+const continuationRate = "$200/month";
 
 const neighborhoodTour = "https://nearby.tour.new/?publishedStory=6711c1fb-9cd9-4331-b414-4f8ac930e044";
 
@@ -40,11 +37,11 @@ export default function RedRoadCommonsProposal() {
           <div className={paper.coverText}>
             <p className={paper.kicker}>Highmark Residential · South Miami, FL</p>
             <h1 id="proposal-title">Red Road<br />Commons</h1>
-            <p>Guided tour production proposal</p>
+            <p>Tour production &amp; website proposal</p>
           </div>
         </header>
         <div className={paper.intro}>
-          <p>Give students and their roommates a way to walk the model, explore the amenities, and see the route to the University of Miami before they book a visit.</p>
+          <p>For {packageFee}, Highmark gets an actor-led tour, video ads, and a Red Road Commons website with an SEO/GEO boost. Students can explore the model and the route to campus before they book a visit.</p>
           <div className={paper.linkGroup}>
             <a href={neighborhoodTour}>Open the neighborhood tour ↗</a>
             <a href={propertySite}>View the website demo ↗</a>
@@ -56,40 +53,45 @@ export default function RedRoadCommonsProposal() {
           <p>Start with one shoot. The same footage can guide visitors on the website and bring students back through ads.</p>
           <div className={paper.itemList}>
             <article>
-              <div className={paper.itemHead}><h3>Host-led tour film</h3><a href="#investment">{usd(productionBudget)} estimate</a></div>
-              <p>A Red Road leasing team member leads three filmed chapters through a roommate floor plan, community amenities, and the route to campus.</p>
-              <div className={paper.linkGroup}><a href="#scope-title">See the three chapters ↓</a><a href="#investment">Compare hosts ↓</a><a href="https://tour.video/guide/pro-tour-preview-tyg.mp4">Watch a pro tour preview ↗</a></div>
+              <div className={paper.itemHead}><h3>Guided tour with a professional actor</h3><a href="#investment">Included</a></div>
+              <p>A professional actor leads three chapters through the roommate floor plan, community amenities, and the route to the University of Miami.</p>
+              <div className={paper.linkGroup}><a href="#scope-title">See the three chapters ↓</a><a href="https://tour.video/guide/pro-tour-preview-tyg.mp4">Watch a pro tour preview ↗</a></div>
             </article>
             <article>
-              <div className={paper.itemHead}><h3>Video leasing agent</h3><a href="#investment">{usd(agentMonthly)}/mo reference</a></div>
-              <p>As an optional website service, add a persistent “Tour Now” button so students can explore chapters, get neighborhood answers, and verify their phone number for follow-up.</p>
+              <div className={paper.itemHead}><h3>Website &amp; video leasing agent</h3><a href="#investment">Included</a></div>
+              <p>We’ll build the property website with a “Tour Now” button so students can choose a chapter, open a floor plan, or request a visit. The first year of tour software is included.</p>
               <div className={paper.linkGroup}><a href="#verified-leads">See phone verification ↓</a><a href="https://www.astoriadenton.com/">Visit Astoria ↗</a></div>
             </article>
             <article>
-              <div className={paper.itemHead}><h3>Short video ads</h3><a href="#investment">By scope</a></div>
-              <p>Optionally, turn the tour footage into short spots for YouTube and Meta. Highmark’s agency can test a roommate-layout clip against a campus-route clip and track which one leads to booked visits.</p>
+              <div className={paper.itemHead}><h3>Short video ads</h3><a href="#investment">Included</a></div>
+              <p>We’ll cut the tour footage into spots for YouTube and Meta. Highmark’s agency can compare a roommate-layout clip with a campus-route clip and track which one leads to visits.</p>
               <div className={paper.linkGroup}><a href="#video-ads">Compare campaign results ↓</a></div>
             </article>
+            <article>
+              <div className={paper.itemHead}><h3>Local SEO/GEO boost</h3><a href="#investment">Included</a></div>
+              <p>We’ll build pages around the questions students ask about housing near the University of Miami, with floor-plan details and campus directions that search and AI tools can surface.</p>
+              <div className={paper.linkGroup}><a href="#stone-avenue-title">See the Stone Avenue results ↓</a></div>
+            </article>
           </div>
-          <p className={paper.selfFilm}><strong>Prefer to film in-house?</strong> Highmark can record the chapters using a phone and shot list. We can quote editing and setup after reviewing the clips. <a href="https://tour.video/guide/self-setup-tour-pro-preview-tyg.mp4">Watch the self-filmed example ↗</a></p>
+          <p className={paper.selfFilm}>For a future update filmed by the leasing team, see how to capture a chapter on a phone. <a href="https://tour.video/guide/self-setup-tour-pro-preview-tyg.mp4">Watch the self-filmed example ↗</a></p>
         </section>
         <section id="investment" className={paper.investment} aria-labelledby="investment-title">
           <h2 id="investment-title" className={paper.title}>Pricing</h2>
-          <p>These planning figures use a comparable guided-tour shoot and actor budget. We’ll confirm travel to South Miami, the shot list, and any add-ons in Highmark’s written quote.</p>
+          <p>One package covers production and the website launch. The first year of software carries no additional charge.</p>
           <div className={paper.budget}>
             <dl className={paper.ledger}>
-              <div><dt>Team-hosted shoot, edit and travel</dt><dd>{usd(productionBudget)} once</dd></div>
-              <div><dt>Professional actor, if selected</dt><dd>+{usd(actorBudget)} once</dd></div>
-              <div><dt>Optional video leasing agent</dt><dd>{usd(agentMonthly)}/month*</dd></div>
-              <div><dt>Ad edits, campaign management and media</dt><dd>Quoted by scope</dd></div>
+              <div><dt>Professional actor, tour shoot and edit</dt><dd>Included</dd></div>
+              <div><dt>Video ads for YouTube and Meta</dt><dd>Included</dd></div>
+              <div><dt>Property website and SEO/GEO boost</dt><dd>Included</dd></div>
+              <div><dt>Tour software · year one</dt><dd>$0 additional</dd></div>
             </dl>
             <div className={paper.total}>
-              <span>One-time production estimate</span>
-              <strong>{usd(productionBudget)}</strong><p>With a Red Road team host</p>
-              <div><b>{usd(productionBudget + actorBudget)}</b> with a professional actor</div>
+              <span>Complete launch package</span>
+              <strong>{packageFee}</strong><p>One-time fee</p>
+              <div>After year one, software continuation is optional and recommended at <b>{continuationRate}</b>.</div>
             </div>
           </div>
-          <p className={paper.pricingNote}>*Monthly reference from the <a href="https://leasemagnets.ai/tour-overview/index.html">Tour product overview ↗</a>. The written quote will itemize website setup, the Instagram integration, photo enhancements, and turnaround for the options Highmark selects.</p>
+          <p className={paper.pricingNote}>The package covers ad production. Highmark can set a separate media budget with its agency. <a href="#agreement">Review the agreement ↓</a></p>
         </section>
       </article>
       <MarketingStrategy neighborhoodTour={neighborhoodTour} />
@@ -99,10 +101,10 @@ export default function RedRoadCommonsProposal() {
           <span>Red Road Commons · Highmark Residential</span>
         </header>
         <header id="agreement" className={paper.agreementHeading}><h2 id="agreement-title" className={paper.title}>Production agreement</h2></header>
-        <p>LeaseMagnets, Inc. will film and edit one host-led tour for Highmark Residential at Red Road Commons in South Miami, Florida.</p>
+        <p>LeaseMagnets, Inc. will deliver the {packageFee} Red Road Commons launch package for Highmark Residential in South Miami, Florida.</p>
         <section aria-labelledby="scope-title" className="my-12 border-t border-neutral-200 pt-10 md:my-16">
           <h2 id="scope-title" className="text-4xl font-semibold tracking-tight">Filming scope</h2>
-          <p className="mt-4 leading-relaxed text-neutral-600">A member of the Red Road leasing team will guide viewers through three chapters. Each one answers a question students and roommates ask before they lease. Viewers can choose any chapter or follow the tour from the beginning.</p>
+          <p className="mt-4 leading-relaxed text-neutral-600">A professional on-camera actor will guide viewers through three chapters. Each one answers a question students and roommates ask before they lease. Viewers can choose any chapter or follow the tour from the beginning.</p>
           <div className={paper.storyboard}>
             <article>
               <Image src="/proposals/highmark/red-road-commons/model-kitchen.jpg" alt="Kitchen in a Red Road Commons model apartment" width={1200} height={800} sizes="(min-width: 768px) 30vw, 90vw" className="h-auto w-full rounded-2xl" />
@@ -128,13 +130,13 @@ export default function RedRoadCommonsProposal() {
         <section className={paper.terms} aria-labelledby="terms-title">
           <h3 id="terms-title">Production terms</h3>
           <dl>
-            <div><dt>Shot list</dt><dd>Highmark will select the floor plan, host, and neighborhood stops. Both teams will then confirm the shot list, shoot date, and delivery date in writing.</dd></div>
-            <div><dt>Production fee</dt><dd>LeaseMagnets will quote the fee once the shot list is confirmed. Production begins after both parties approve the fee in writing.</dd></div>
-            <div><dt>Filming</dt><dd>Highmark will arrange access to the model, amenities, and route. The Red Road host leads each chapter while LeaseMagnets films it.</dd></div>
-            <div><dt>Deliverable</dt><dd>LeaseMagnets will edit and deliver one guided video tour covering the apartment, community amenities, and route to campus.</dd></div>
+            <div><dt>Filming</dt><dd>Highmark will select the model and neighborhood stops and arrange access. LeaseMagnets will provide the actor, film the three chapters, and edit the guided tour. Both teams will confirm the shot list and dates in writing.</dd></div>
+            <div><dt>Launch deliverables</dt><dd>LeaseMagnets will cut video ads from the tour, build the Red Road Commons website with the video leasing agent, and optimize local housing content for search and AI discovery.</dd></div>
+            <div><dt>Package fee</dt><dd>{packageFee} one time, including the professional actor, tour production, video ads, website, SEO/GEO boost, and the first year of software.</dd></div>
+            <div><dt>After year one</dt><dd>Highmark may continue the software for {continuationRate}. We recommend continuing. Monthly billing begins only if Highmark chooses this option after year one.</dd></div>
           </dl>
         </section>
-        <ScopeApproval />
+        <ScopeApproval packageFee={packageFee} />
       </article>
     </main>
   );

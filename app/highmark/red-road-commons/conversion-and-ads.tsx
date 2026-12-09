@@ -12,7 +12,7 @@ const campaigns = [
 export function ConversionAndAds() {
   return <section id="conversion-and-ads" aria-labelledby="conversion-title" className={paper.conversion}>
     <h3 id="conversion-title">From a tour view to a leasing conversation</h3>
-    <p>After filming, Highmark can add phone verification to the tour and use short clips to bring interested renters back. These are marketing options to scope with the leasing team and its agency.</p>
+    <p>The video leasing agent gives students a way to request follow-up. Highmark’s agency can use the included video ads to bring interested renters back to the tour.</p>
     <div className={paper.exampleGrid}>
       <article id="verified-leads">
         <div className={paper.previewArt}>

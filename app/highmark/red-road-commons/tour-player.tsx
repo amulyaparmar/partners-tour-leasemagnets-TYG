@@ -8,28 +8,48 @@ const sampleTours = [
   {
     name: "Astoria",
     location: "Denton, TX",
-    url: "https://tour.video/@astoria?startScreen=intro.astoria",
+    alias: "astoria",
+    screen: "intro.astoria",
+    sharePath: "@astoria",
     preview: "/proposals/highmark/red-road-commons/astoria-host",
   },
   {
     name: "GrandMarc",
     location: "Riverside, CA",
-    url: "https://tour.video/v3/@grandmarcuv?startScreen=intro.main",
+    alias: "grandmarcuv",
+    screen: "intro.main",
+    sharePath: "v3/@grandmarcuv",
     preview: "/proposals/highmark/red-road-commons/grandmarc-host",
   },
   {
     name: "Nine East 33rd",
     location: "Baltimore, MD",
-    url: "https://tour.video/v3/@nineeast33rd?startScreen=intro.main",
+    alias: "nineeast33rd",
+    screen: "intro.main",
+    sharePath: "v3/@nineeast33rd",
     preview: "/proposals/highmark/red-road-commons/nine-east-33rd-host",
   },
   {
     name: "University Trails",
     location: "Ann Arbor, MI",
-    url: "https://tour.video/v3/@universitytrails?startScreen=intro.main",
+    alias: "universitytrails",
+    screen: "intro.main",
+    sharePath: "v3/@universitytrails",
     preview: "/proposals/highmark/red-road-commons/university-trails-host",
   },
 ];
+
+function miniTourUrl(tour: typeof sampleTours[number]) {
+  const params = new URLSearchParams({
+    uuid: "@" + tour.alias,
+    screen: tour.screen,
+    widgetType: "mini-dynamic",
+    inline: "true",
+    startOpen: "true",
+    instructions: "false",
+  });
+  return "https://maximize.tour.video/?" + params;
+}
 
 export function TourPlayer() {
   const [active, setActive] = useState<number | null>(null);
@@ -38,8 +58,7 @@ export function TourPlayer() {
   const rail = useRef<HTMLUListElement>(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
-  const player = useRef<HTMLDivElement>(null);
-  const selected = active === null ? null : sampleTours[active];
+  const closeButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: no-preference)");
@@ -84,39 +103,39 @@ export function TourPlayer() {
     </div>
     <ul ref={rail} id="tour-covers" className={paper.tourRail}>
       {sampleTours.map((tour, index) => (
-        <li key={tour.url}>
-          <button type="button" aria-label={`Play ${tour.name} tour`} aria-pressed={active === index}
-            aria-controls="tour-player" className={paper.tourButton}
-            ref={el => { controls.current[index] = el; }}
-            onClick={() => {
-              setActive(index);
-              requestAnimationFrame(() => player.current?.focus());
-            }}>
-            <span className="relative block aspect-video overflow-hidden rounded-xl bg-neutral-100">
-              <Image src={tour.preview + ".jpg"} fill sizes="(min-width: 640px) 30vw, 90vw" alt="" className="object-cover" />
-              {showMotion && <video src={tour.preview + ".mp4"} poster={tour.preview + ".jpg"}
-                autoPlay loop muted playsInline aria-hidden="true"
-                className="pointer-events-none absolute inset-0 h-full w-full object-cover" />}
-              <span className={paper.play} aria-hidden="true">▶ Play tour</span>
-            </span>
-            <strong>{tour.name}</strong><small>{tour.location}</small>
-          </button>
+        <li key={tour.alias}>
+          {active === index ? (
+            <div className={paper.player} role="region" aria-label={tour.name + " mini tour"}>
+              <header>
+                <strong>{tour.name}</strong>
+                <button type="button" ref={closeButton} aria-label={"Close " + tour.name + " tour"} onClick={() => {
+                  setActive(null);
+                  requestAnimationFrame(() => controls.current[index]?.focus({ preventScroll: true }));
+                }}>Close</button>
+              </header>
+              <iframe src={miniTourUrl(tour)} title={tour.name + " interactive video tour"}
+                allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
+              <a href={"https://tour.video/" + tour.sharePath + "?startScreen=" + tour.screen} target="_blank" rel="noreferrer">Open full tour ↗</a>
+            </div>
+          ) : (
+            <button type="button" aria-label={`Play ${tour.name} tour`} className={paper.tourButton}
+              ref={el => { controls.current[index] = el; }}
+              onClick={() => {
+                setActive(index);
+                requestAnimationFrame(() => closeButton.current?.focus({ preventScroll: true }));
+              }}>
+              <span className="relative block aspect-video overflow-hidden rounded-xl bg-neutral-100">
+                <Image src={tour.preview + ".jpg"} fill sizes="(min-width: 640px) 30vw, 90vw" alt="" className="object-cover" />
+                {showMotion && <video src={tour.preview + ".mp4"} poster={tour.preview + ".jpg"}
+                  autoPlay loop muted playsInline aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover" />}
+                <span className={paper.play} aria-hidden="true">▶ Play tour</span>
+              </span>
+              <strong>{tour.name}</strong><small>{tour.location}</small>
+            </button>
+          )}
         </li>
       ))}
     </ul>
-    <div id="tour-player" ref={player} tabIndex={-1} hidden={!selected} aria-label={selected?.name} role="region">
-      {selected && <div className={paper.player}>
-        <header>
-          <strong>{selected.name}</strong>
-          <a href={selected.url} target="_blank" rel="noreferrer">Open in new tab ↗</a>
-          <button type="button" onClick={() => {
-            if (active !== null) controls.current[active]?.focus();
-            setActive(null);
-          }}>Close</button>
-        </header>
-        <iframe key={selected.url} src={selected.url} title={`${selected.name} interactive video tour`}
-          allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
-      </div>}
-    </div>
   </section>;
 }
