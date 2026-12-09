@@ -7,7 +7,7 @@ import paper from "./agreement.module.css";
 
 export const metadata: Metadata = {
   title: "Red Road Commons · Guided tour production agreement for Highmark",
-  description: "An actor-led tour, video ads, website, and SEO/GEO launch package for Red Road Commons, with interactive samples, pricing, and an agreement.",
+  description: "A professionally filmed Red Road Commons tour with an optional actor, managed video ads, a website, and SEO/GEO. Explore sample tours, pricing, and the agreement.",
   robots: { index: false, follow: false },
 };
 
@@ -42,7 +42,7 @@ export default function RedRoadCommonsProposal() {
           </div>
         </header>
         <div className={paper.intro}>
-          <p>The {packageFee} launch includes an actor-led tour, managed video ads, and a Red Road Commons website with an SEO/GEO boost. Its video-first leasing agent connects students to floor plans, the interactive neighborhood tour, and visit booking.</p>
+          <p>The {packageFee} launch includes a professionally filmed tour, managed video ads, and a Red Road Commons website with an SEO/GEO boost. Its video-first leasing agent connects students to floor plans, the interactive neighborhood tour, and visit booking.</p>
           <div className={paper.linkGroup}>
             <a href={neighborhoodTour}>Open the neighborhood tour ↗</a>
             <a href={propertySite}>View the website demo ↗</a>
@@ -54,8 +54,11 @@ export default function RedRoadCommonsProposal() {
           <p>Start with one shoot. The same footage can guide visitors on the website and bring students back through ads.</p>
           <div className={paper.itemList}>
             <article>
-              <div className={paper.itemHead}><h3>Guided tour with a professional actor</h3><a href="#investment">Included</a></div>
-              <p>A professional actor leads three chapters through the roommate floor plan, community amenities, and the route to the University of Miami.</p>
+              <div className={paper.itemHead}>
+                <h3><a href="#sample-tours" className="underline decoration-1 underline-offset-4">Guided tour with a professional videographer &amp; potentially an actor too!<span className="sr-only"> View sample tours</span></a></h3>
+                <a href="#investment">Included</a>
+              </div>
+              <p>A professional videographer films the roommate floor plan, amenities, and route to the University of Miami. Highmark can choose a leasing team host or use the professional actor included in the package.</p>
               <div className={paper.linkGroup}><a href="#scope-title">See the three chapters ↓</a><a href="https://tour.video/guide/pro-tour-preview-tyg.mp4">Watch a pro tour preview ↗</a></div>
             </article>
             <article>
@@ -81,7 +84,7 @@ export default function RedRoadCommonsProposal() {
           <p>One package covers production and the website launch. The first year of software carries no additional charge.</p>
           <div className={paper.budget}>
             <dl className={paper.ledger}>
-              <div><dt>Professional actor, tour shoot and edit</dt><dd>Included</dd></div>
+              <div><dt>Professional videographer, tour edit, and optional actor</dt><dd>Included</dd></div>
               <div><dt>Managed Video Ads · pre-built ads with retargeting</dt><dd>Included</dd></div>
               <div><dt>Property website and SEO/GEO boost</dt><dd>Included</dd></div>
               <div><dt>Video-first leasing agent</dt><dd>Included</dd></div>
@@ -108,7 +111,7 @@ export default function RedRoadCommonsProposal() {
         <p>LeaseMagnets, Inc. will deliver the {packageFee} Red Road Commons launch package for Highmark Residential in South Miami, Florida.</p>
         <section aria-labelledby="scope-title" className="my-12 border-t border-neutral-200 pt-10 md:my-16">
           <h2 id="scope-title" className="text-4xl font-semibold tracking-tight">Filming scope</h2>
-          <p className="mt-4 leading-relaxed text-neutral-600">A professional on-camera actor will guide viewers through three chapters. Each one answers a question students and roommates ask before they lease. Viewers can choose any chapter or follow the tour from the beginning.</p>
+          <p className="mt-4 leading-relaxed text-neutral-600">Highmark’s chosen host will guide viewers through three chapters. Each one answers a question students and roommates ask before they lease. Viewers can choose any chapter or follow the tour from the beginning.</p>
           <div className={paper.storyboard}>
             <article>
               <Image src="/proposals/highmark/red-road-commons/model-kitchen.jpg" alt="Kitchen in a Red Road Commons model apartment" width={1200} height={800} sizes="(min-width: 768px) 30vw, 90vw" className="h-auto w-full rounded-2xl" />
@@ -134,7 +137,7 @@ export default function RedRoadCommonsProposal() {
         <section className={paper.terms} aria-labelledby="terms-title">
           <h3 id="terms-title">Production terms</h3>
           <dl>
-            <div><dt>Filming</dt><dd>Highmark will select the model and neighborhood stops and arrange access. LeaseMagnets will provide the actor, film the three chapters, and edit the guided tour. Both teams will confirm the shot list and dates in writing.</dd></div>
+            <div><dt>Filming</dt><dd>Highmark will choose the host, select the model and neighborhood stops, and arrange access. LeaseMagnets will provide a professional videographer, film and edit the three chapters, and supply a professional actor if Highmark selects one. Both teams will confirm the shot list and dates in writing.</dd></div>
             <div><dt>Website and tours</dt><dd>LeaseMagnets will build the Red Road Commons website, connect the interactive neighborhood tour to its video-first leasing agent, and optimize local housing content for search and AI discovery.</dd></div>
             <div><dt>Managed Video Ads</dt><dd>LeaseMagnets will deliver pre-built YouTube and Meta video ads and manage retargeting for tour viewers.</dd></div>
             <div><dt>Package fee</dt><dd>{packageFee} one time covers the launch deliverables above, including the first year of software.</dd></div>
