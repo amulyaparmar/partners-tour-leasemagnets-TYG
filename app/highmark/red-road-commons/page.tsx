@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { TourPlayer, UniversityTrailsSamples } from "./tour-player";
 import { MarketingStrategy } from "./marketing-strategy";
-import { TourBubblePreview } from "./tour-bubble-preview";
-import { ProductionChecklist, ProductionProvider, ProductionTotal, ScopeApproval } from "./scope-approval";
-import { dollars, productionPrices } from "./production-prices";
+import { ConfigurationChecklist, ProductionChecklist, ProductionProvider, ProductionTotal, RenewalTotal, ScopeApproval } from "./scope-approval";
+import { dollars, monthlyAdViews, monthlyPrices, productionPrices } from "./production-prices";
 import paper from "./agreement.module.css";
 
 export const metadata: Metadata = {
@@ -18,10 +17,6 @@ const assets = "/proposals/highmark/red-road-commons";
 const productionFee = dollars(productionPrices.selfSetup);
 const videographerFee = dollars(productionPrices.videographer);
 const websitePhotoFee = "$1,000";
-const softwareMonthly = 300;
-const websiteMonthly = 50;
-const combinedMonthly = dollars(softwareMonthly + websiteMonthly);
-const monthlyAdViews = "6,000";
 const actorFee = dollars(productionPrices.actor);
 const adBudgetRange = "$300–$600/month";
 const recommendedAdBudget = "$600/month";
@@ -107,20 +102,7 @@ export default function RedRoadCommonsProposal() {
           <div className={paper.budget}>
             <div>
               <ProductionChecklist />
-              <section className={paper.configuration} aria-labelledby="configuration-title">
-                <h3 id="configuration-title">LeaseMagnets configuration</h3>
-                <p>First year included. Monthly rates apply if Highmark renews.</p>
-                <dl className={paper.ledger}>
-                  <div>
-                    <dt>LeaseMagnets video tour and leasing agent
-                      <small>Includes {monthlyAdViews} video ad views per month.</small>
-                      <TourBubblePreview />
-                    </dt>
-                    <dd>{dollars(softwareMonthly)}/mo</dd>
-                  </div>
-                  <div><dt>LeaseMagnets website</dt><dd>+{dollars(websiteMonthly)}/mo</dd></div>
-                </dl>
-              </section>
+              <ConfigurationChecklist showPreview />
               <dl className={paper.ledger}>
                 <div><dt>Replace stock photos on Highmark’s existing site with Red Road Commons photography<br /><small>Included with the LeaseMagnets website</small></dt><dd>{websitePhotoFee} one time</dd></div>
                 <div><dt>Managed Video Ads · pre-built ads with retargeting</dt><dd>Included</dd></div>
@@ -133,7 +115,7 @@ export default function RedRoadCommonsProposal() {
             <div className={paper.total}>
               <span>Tour production total</span>
               <strong><ProductionTotal /></strong><p>One-time fee</p>
-              <div>The tour and website are included for the first year. Continuing both costs <b>{combinedMonthly}/month</b>.</div>
+              <div>After the included first year, your selected services total <b><RenewalTotal /></b> if you renew.</div>
             </div>
           </div>
           <p className={paper.pricingNote}>The full boosted ad budget goes to YouTube and Meta video placements while campaigns run. <a href="#agreement">Review the agreement ↓</a></p>
@@ -181,7 +163,7 @@ export default function RedRoadCommonsProposal() {
             <div><dt>Production fee</dt><dd>Standard Tour Self-Setup costs {productionFee} one time. The optional professional videographer adds {videographerFee}, and the optional professional actor adds {actorFee}. Each selected upgrade is charged once.</dd></div>
             <div><dt>Website photography</dt><dd>LeaseMagnets can replace the stock photos on Highmark’s existing site with high-quality photos of Red Road Commons for {websitePhotoFee} one time. If Highmark uses the LeaseMagnets website, this work is included at no additional charge.</dd></div>
             <div><dt>Boosted Video ad spend</dt><dd>Highmark selects a budget of {adBudgetRange} for boosted video placements on YouTube and Meta while campaigns run. We recommend {recommendedAdBudget}.</dd></div>
-            <div><dt>After year one</dt><dd>Highmark may renew the LeaseMagnets tour software for {dollars(softwareMonthly)}/month and add the LeaseMagnets website for {dollars(websiteMonthly)}/month, for a total of {combinedMonthly}/month with both. Monthly billing begins only if Highmark chooses to renew.</dd></div>
+            <div><dt>After year one</dt><dd>The LeaseMagnets tour software costs {dollars(monthlyPrices.software)}/month and the LeaseMagnets website costs {dollars(monthlyPrices.website)}/month. Monthly billing begins only if Highmark chooses to renew.</dd></div>
           </dl>
         </section>
         <ScopeApproval />

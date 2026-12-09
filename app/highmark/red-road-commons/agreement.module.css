@@ -116,7 +116,7 @@
 .productionChecklist input { width: 18px; height: 18px; accent-color: #1764e8; }
 .productionChecklist b { font-variant-numeric: tabular-nums; }
 .configuration { margin-bottom: 24px; }
-.configuration h3 { font-weight: 650; }
+.configuration .bubblePreview { margin: -6px 0 10px 30px; }
 .configuration p, .configuration small { color: #505458; font-size: .86rem; }
 .configuration p { margin: 3px 0 10px; }
 .configuration small { display: block; margin-top: 3px; }
