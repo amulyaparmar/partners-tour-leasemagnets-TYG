@@ -3,7 +3,7 @@ import Image from "next/image";
 import { TourPlayer, UniversityTrailsSamples } from "./tour-player";
 import { MarketingStrategy } from "./marketing-strategy";
 import { ConfigurationChecklist, ProductionChecklist, ProductionProvider, ProductionTotal, RenewalTotal, ScopeApproval } from "./scope-approval";
-import { dollars, monthlyPrices, productionPrices, videoViewAllowance } from "./production-prices";
+import { dollars, monthlyPrices, productionPrices, videoViewAllowance, websitePhotoFee } from "./production-prices";
 import paper from "./agreement.module.css";
 
 export const metadata: Metadata = {
@@ -16,7 +16,6 @@ const propertySite = "https://main-thread-red-road-commons.vercel.app/";
 const assets = "/proposals/highmark/red-road-commons";
 const productionFee = dollars(productionPrices.selfSetup);
 const videographerFee = dollars(productionPrices.videographer);
-const websitePhotoFee = "$1,000";
 const actorFee = dollars(productionPrices.actor);
 const minimumAdBudget = "$450/month";
 const recommendedAdBudget = "$600/month";
@@ -75,7 +74,7 @@ export default function RedRoadCommonsProposal() {
               <div className={paper.linkGroup}><a href="#scope-title">See the three chapters ↓</a><a href="https://tour.video/guide/pro-tour-preview-tyg.mp4">Watch a pro tour preview ↗</a></div>
             </article>
             <article>
-              <div className={paper.itemHead}><h3>Website &amp; video-first leasing agent</h3><a href="#investment">Tour &amp; website package</a></div>
+              <div className={paper.itemHead}><h3>Website &amp; video-first leasing agent</h3><a href="#investment">Website package</a></div>
               <p>The website’s “Tour Now” button opens the video-first leasing agent. Students can choose a chapter, open a floor plan, explore the campus route in the interactive neighborhood tour, or request a visit.</p>
               <div className={paper.linkGroup}><a href={neighborhoodTour}>Explore the neighborhood tour ↗</a><a href="#verified-leads">See phone verification ↓</a><a href="https://www.astoriadenton.com/">Visit Astoria ↗</a></div>
               <figure id="neighborhood-map" className={paper.neighborhoodMap}>
@@ -85,11 +84,11 @@ export default function RedRoadCommonsProposal() {
             </article>
             <article>
               <div className={paper.itemHead}><h3>Managed Video Ads</h3><a href="#investment">View pricing ↓</a></div>
-              <p>With the tour and website package, we’ll prepare video ads and manage retargeting. The software plan includes {videoViewAllowance}. A student who watched the tour can see a follow-up clip with a link back to floor plans or a visit booking.</p>
+              <p>The website package includes {videoViewAllowance}. We’ll prepare the ads and manage retargeting so a student who watched the tour can see a follow-up clip with a link back to floor plans or a visit booking.</p>
               <div className={paper.linkGroup}><a href="#video-ads">Compare campaign results ↓</a></div>
             </article>
             <article>
-              <div className={paper.itemHead}><h3>Local SEO/GEO boost</h3><a href="#investment">Tour &amp; website package</a></div>
+              <div className={paper.itemHead}><h3>Local SEO/GEO boost</h3><a href="#investment">Website package</a></div>
               <p>We’ll publish a LeaseMagnets blog that answers questions about floor plans and getting to the University of Miami. We’ll also cross-post short tour videos to YouTube Shorts and TikTok.</p>
               <div className={paper.linkGroup}><a href="#stone-avenue-title">See the Stone Avenue results ↓</a></div>
             </article>
@@ -104,7 +103,6 @@ export default function RedRoadCommonsProposal() {
               <ProductionChecklist />
               <ConfigurationChecklist neighborhoodTour={neighborhoodTour} showPreview />
               <dl className={paper.ledger}>
-                <div><dt>Replace stock photos on Highmark’s existing site with Red Road Commons photography<br /><small>Included with the LeaseMagnets website</small></dt><dd>{websitePhotoFee} one time</dd></div>
                 <div><dt>Optional boosted video ad spend<br /><small>YouTube and Meta</small></dt><dd>From {minimumAdBudget}<br /><small>{recommendedAdBudget} recommended</small></dd></div>
               </dl>
             </div>
@@ -154,12 +152,12 @@ export default function RedRoadCommonsProposal() {
           <h3 id="terms-title">Production terms</h3>
           <dl>
             <div><dt>Filming</dt><dd>Highmark will select the model and neighborhood stops and arrange access. Highmark’s team films the three chapters with self-setup. If Highmark selects the videographer upgrade, LeaseMagnets provides a professional to film them. LeaseMagnets edits the tour. Both teams will confirm the filming format, shot list, and dates in writing.</dd></div>
-            <div><dt>Website and tours</dt><dd>The combined tour and website package includes the Red Road Commons website, local SEO/GEO optimization and a LeaseMagnets blog. LeaseMagnets will connect the neighborhood map and interactive tour to the video-first leasing agent and cross-post short tour videos to YouTube Shorts and TikTok.</dd></div>
-            <div><dt>Managed Video Ads</dt><dd>The software plan includes {videoViewAllowance}. With the combined package, LeaseMagnets will also prepare the ads and manage retargeting for tour viewers.</dd></div>
+            <div><dt>Website and tours</dt><dd>The LeaseMagnets website includes local SEO/GEO optimization and a LeaseMagnets blog. LeaseMagnets will connect the neighborhood map and interactive tour to the video-first leasing agent and cross-post short tour videos to YouTube Shorts and TikTok.</dd></div>
+            <div><dt>Managed Video Ads</dt><dd>Either the software or the website includes {videoViewAllowance}. With the website, LeaseMagnets will also prepare the ads and manage retargeting for tour viewers.</dd></div>
             <div><dt>Production fee</dt><dd>Standard Tour Self-Setup costs {productionFee} one time. The optional professional videographer adds {videographerFee}, and the optional professional actor adds {actorFee}. Each selected upgrade is charged once.</dd></div>
             <div><dt>Website photography</dt><dd>LeaseMagnets can replace the stock photos on Highmark’s existing site with high-quality photos of Red Road Commons for {websitePhotoFee} one time. If Highmark uses the LeaseMagnets website, this work is included at no additional charge.</dd></div>
             <div><dt>Optional boosted video ad spend</dt><dd>Highmark may add a separate YouTube and Meta media budget starting at {minimumAdBudget}. We recommend {recommendedAdBudget} while boosted campaigns run.</dd></div>
-            <div><dt>After year one</dt><dd>The {dollars(monthlyPrices.software)}/month software includes the Virtual Leasing Agent, Neighborhood Tours, video views and Instagram embed. Highmark can also choose these services individually at the rates in the configuration below. The website costs {dollars(monthlyPrices.website)}/month. Monthly billing begins only if Highmark chooses to renew.</dd></div>
+            <div><dt>After year one</dt><dd>Both the {dollars(monthlyPrices.website)}/month website and the {dollars(monthlyPrices.software)}/month software include the Virtual Leasing Agent, Neighborhood Tours, video views and Instagram embed. Highmark can also choose these services individually at the rates below. Monthly billing begins only if Highmark chooses to renew.</dd></div>
           </dl>
         </section>
         <ScopeApproval neighborhoodTour={neighborhoodTour} />

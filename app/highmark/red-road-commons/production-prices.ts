@@ -5,6 +5,7 @@ export const productionPrices = {
 };
 
 export const monthlyPrices = { software: 300, website: 50 };
+export const websitePhotoFee = "$1,000";
 export const videoViewAllowance = "6,000 targeted or retargeted video views per month across Meta and YouTube";
 export const softwareServices = [
   { id: "leasing-agent", label: "Video-first Virtual Leasing Agent", price: 200 },

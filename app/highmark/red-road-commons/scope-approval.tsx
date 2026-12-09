@@ -4,7 +4,7 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 import { Signatory } from "../../forum/launch-video/proposal";
 import styles from "../../forum/launch-video/proposal.module.css";
 import paper from "./agreement.module.css";
-import { dollars, monthlyPrices, productionPrices, softwareServices, type SoftwareServiceId } from "./production-prices";
+import { dollars, monthlyPrices, productionPrices, softwareServices, websitePhotoFee, type SoftwareServiceId } from "./production-prices";
 import { TourBubblePreview } from "./tour-bubble-preview";
 
 function useQuoteState() {
@@ -20,13 +20,16 @@ function useQuoteState() {
   const standaloneTotal = softwareServices.reduce(
     (sum, service) => sum + (standalone.includes(service.id) ? service.price : 0), 0
   );
-  const monthlyTotal = (software ? monthlyPrices.software : standaloneTotal) + (website ? monthlyPrices.website : 0);
+  const servicesIncluded = software || website;
+  const monthlyTotal = (software ? monthlyPrices.software : 0)
+    + (website ? monthlyPrices.website : 0)
+    + (servicesIncluded ? 0 : standaloneTotal);
   function toggleStandalone(id: SoftwareServiceId) {
     setStandalone(selected => selected.includes(id) ? selected.filter(item => item !== id) : [...selected, id]);
   }
   return {
     videographer, setVideographer, actor, setActor, total,
-    software, setSoftware, website, setWebsite, standalone, toggleStandalone, monthlyTotal, signed, setSigned,
+    software, setSoftware, website, setWebsite, servicesIncluded, standalone, toggleStandalone, monthlyTotal, signed, setSigned,
   };
 }
 
@@ -59,7 +62,7 @@ export function ProductionTotal() {
 }
 
 export function ConfigurationChecklist({ neighborhoodTour, showPreview = false }: { neighborhoodTour: string; showPreview?: boolean }) {
-  const { software, setSoftware, website, setWebsite, standalone, toggleStandalone, signed } = useProduction();
+  const { software, setSoftware, website, setWebsite, servicesIncluded, standalone, toggleStandalone, signed } = useProduction();
   return (
     <fieldset className={`${paper.productionChecklist} ${paper.configuration}`}>
       <legend>LeaseMagnets configuration</legend>
@@ -74,13 +77,13 @@ export function ConfigurationChecklist({ neighborhoodTour, showPreview = false }
         <input type="checkbox" checked={website} disabled={signed} onChange={e => setWebsite(e.target.checked)} />
         <span>LeaseMagnets website</span><b>{dollars(monthlyPrices.website)}/mo</b>
       </label>
-      <fieldset className={paper.softwareServices} disabled={signed || software}>
-        <legend>{software ? "Included with LeaseMagnets software" : "Choose standalone services"}</legend>
+      <fieldset className={paper.softwareServices} disabled={signed || servicesIncluded}>
+        <legend>{servicesIncluded ? "Included leasing services" : "Choose standalone services"}</legend>
         {softwareServices.map(service => (
           <label key={service.id}>
-            <input type="checkbox" checked={software || standalone.includes(service.id)} onChange={() => toggleStandalone(service.id)} />
-            <span>{service.label}{software && <small>{dollars(service.price)}/mo standalone</small>}</span>
-            <b>{software ? "Included" : `${dollars(service.price)}/mo`}</b>
+            <input type="checkbox" checked={servicesIncluded || standalone.includes(service.id)} onChange={() => toggleStandalone(service.id)} />
+            <span>{service.label}{servicesIncluded && <small>{dollars(service.price)}/mo standalone</small>}</span>
+            <b>{servicesIncluded ? "Included" : `${dollars(service.price)}/mo`}</b>
           </label>
         ))}
       </fieldset>
@@ -88,17 +91,18 @@ export function ConfigurationChecklist({ neighborhoodTour, showPreview = false }
         <a href="#neighborhood-map">View the neighborhood map</a>
         <a href={neighborhoodTour}>Open the interactive tour ↗</a>
       </div>
-      {software && website ? (
+      {website ? (
         <div className={paper.inclusions}>
-          <strong>Included with the tour and website</strong>
+          <strong>Included with the LeaseMagnets website</strong>
           <ul>
             <li>Managed Video Ads with retargeting on YouTube and Meta</li>
             <li>Property website with local SEO/GEO optimization</li>
             <li>LeaseMagnets SEO/GEO-optimized blog</li>
             <li>Short tour videos cross-posted to YouTube Shorts and TikTok</li>
+            <li>Replace website stock photos with Red Road Commons photography</li>
           </ul>
         </div>
-      ) : <p>Check both services to include the full tour and website package.</p>}
+      ) : <p>Optional stock-photo replacement on Highmark’s existing website costs {websitePhotoFee} one time.</p>}
     </fieldset>
   );
 }
