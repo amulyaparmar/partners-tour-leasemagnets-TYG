@@ -85,6 +85,10 @@ export function ConfigurationChecklist({ showPreview = false }: { showPreview?: 
         <span>LeaseMagnets Full Suite</span>
         <b>{dollars(monthlyPrices.software)}/mo</b>
       </label>
+      <label>
+        <input type="checkbox" checked={website} disabled={signed} onChange={e => setWebsite(e.target.checked)} />
+        <span>LeaseMagnets website</span><b>{dollars(monthlyPrices.website)}/mo</b>
+      </label>
       <fieldset className={paper.softwareServices}>
         <legend>{software ? "Included with LeaseMagnets Full Suite" : "Optional leasing services"}</legend>
         {softwareServices.map(service => (
@@ -106,10 +110,6 @@ export function ConfigurationChecklist({ showPreview = false }: { showPreview?: 
       <div className={paper.linkGroup}>
         <NeighborhoodDemoLink />
       </div>
-      <label>
-        <input type="checkbox" checked={website} disabled={signed} onChange={e => setWebsite(e.target.checked)} />
-        <span>LeaseMagnets website</span><b>{dollars(monthlyPrices.website)}/mo</b>
-      </label>
       {website ? (
         <div className={paper.inclusions}>
           <strong>Included with the LeaseMagnets website</strong>
