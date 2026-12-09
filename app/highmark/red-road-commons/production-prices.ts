@@ -6,7 +6,7 @@ export const productionPrices = {
 
 export const monthlyPrices = { software: 300, website: 50 };
 export const websitePhotoFee = "$1,000";
-export const videoViewAllowance = "3,000 views on YouTube Ads or 4,500 views on Meta Ads";
+export const videoViewAllowance = "5,000 views on YouTube Ads or 4,500 views on Meta Ads";
 export const softwareServices = [
   { id: "leasing-agent", label: "Video-first Virtual Leasing Agent", price: 200 },
   { id: "neighborhood", label: "Neighborhood Tours with interactive map", price: 50 },

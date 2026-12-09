@@ -96,7 +96,7 @@ export default function RedRoadCommonsProposal() {
             <div className={paper.total}>
               <span>Tour production total</span>
               <strong><ProductionTotal /></strong><p>One-time fee</p>
-              <div>After the included first year, your selected services total <b><RenewalTotal /></b> if you renew.</div>
+              <div className={paper.monthlyLine}><span>Monthly services</span><b><RenewalTotal /></b></div>
             </div>
           </div>
           <p className={paper.pricingNote}><a href="#agreement">Review the agreement ↓</a></p>
@@ -144,7 +144,7 @@ export default function RedRoadCommonsProposal() {
             <div><dt>Production fee</dt><dd>Standard Tour Self-Setup costs {productionFee} one time. The optional professional videographer adds {videographerFee}, and the optional professional actor adds {actorFee}. Each selected upgrade is charged once.</dd></div>
             <div><dt>Website photography</dt><dd>LeaseMagnets can replace the stock photos on Highmark’s existing site with high-quality photos of Red Road Commons for {websitePhotoFee} one time. If Highmark uses the LeaseMagnets website, this work is included at no additional charge.</dd></div>
             <div><dt>Optional additional video ad spend</dt><dd>Highmark may add a separate YouTube and Meta media budget starting at {minimumAdBudget}. We recommend {recommendedAdBudget}. With LeaseMagnets Full Suite, the agency fee on this spend is 0%.</dd></div>
-            <div><dt>After year one</dt><dd>LeaseMagnets Full Suite costs {dollars(monthlyPrices.software)}/month and the website costs {dollars(monthlyPrices.website)}/month. Either includes the Virtual Leasing Agent, Neighborhood Tours, video views and Instagram embed. Highmark can also choose these services individually at the rates below. Monthly billing begins only if Highmark chooses to renew.</dd></div>
+            <div><dt>After year one</dt><dd>LeaseMagnets Full Suite costs {dollars(monthlyPrices.software)}/month and the website costs {dollars(monthlyPrices.website)}/month. Either includes the Virtual Leasing Agent, Neighborhood Tours, video views and Instagram embed. Highmark can also choose these services individually at the rates below. Monthly billing begins only if Highmark renews after the included first year.</dd></div>
           </dl>
         </section>
         <ScopeApproval />

@@ -131,7 +131,7 @@
 .total { padding: clamp(20px, 3vw, 32px); background: var(--ink); color: white; }
 .total span { font-size: .8rem; }
 .total strong { font-size: clamp(2.8rem, 5vw, 4.25rem); line-height: 1; letter-spacing: -.06em; display: block; margin-block: 12px 5px; }
-.total > div { border-top: 1px solid #757575; margin-top: 18px; padding-top: 12px; }
+.monthlyLine { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; border-top: 1px solid #757575; margin-top: 18px; padding-top: 12px; font-size: .92rem; }
 .investment .pricingNote { font-size: .87rem; color: #505458; }
 .agreementHeading { border-top: 1px solid var(--ink); margin-top: clamp(36px, 5vw, 64px); }
 @media (max-width: 650px) {
@@ -189,7 +189,7 @@
   .budget { display: block; }
   .total { background: white; color: black; padding: 10px 0; }
   .total strong { font-size: 20pt; }
-  .total > div { margin-top: 5px; padding: 4px 0; }
+  .monthlyLine { margin-top: 5px; padding: 4px 0; }
   .investment { break-inside: avoid; }
   .sheet section[aria-labelledby=scope-title] { display: block; padding-top: 14px; }
   .terms dl > div { break-inside: avoid; }

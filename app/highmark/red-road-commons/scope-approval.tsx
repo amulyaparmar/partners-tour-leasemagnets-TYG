@@ -67,7 +67,7 @@ export function ConfigurationChecklist({ showPreview = false }: { showPreview?: 
   return (
     <fieldset className={`${paper.productionChecklist} ${paper.configuration}`}>
       <legend>LeaseMagnets configuration</legend>
-      <p>First year included. Select services to see your monthly price if you renew.</p>
+      <p>Select the services to include in your monthly total.</p>
       <label>
         <input type="checkbox" checked={software} disabled={signed} onChange={e => setSoftware(e.target.checked)} />
         <span>LeaseMagnets Full Suite</span>
