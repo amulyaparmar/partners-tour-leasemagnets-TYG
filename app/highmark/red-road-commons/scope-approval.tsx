@@ -23,16 +23,14 @@ function useQuoteState() {
   const standaloneTotal = softwareServices.reduce(
     (sum, service) => sum + (standalone.includes(service.id) ? service.price : 0), 0
   );
-  const servicesIncluded = software || website;
-  const monthlyTotal = (software ? monthlyPrices.software : 0)
-    + (website ? monthlyPrices.website : 0)
-    + (servicesIncluded ? 0 : standaloneTotal);
+  const monthlyTotal = (software ? monthlyPrices.software : standaloneTotal)
+    + (website ? monthlyPrices.website : 0);
   function toggleStandalone(id: SoftwareServiceId) {
     setStandalone(selected => selected.includes(id) ? selected.filter(item => item !== id) : [...selected, id]);
   }
   return {
     videographer, setVideographer, actor, setActor, selectedUpgrades, setSelectedUpgrades, total,
-    software, setSoftware, website, setWebsite, servicesIncluded, standalone, toggleStandalone, monthlyTotal, signed, setSigned,
+    software, setSoftware, website, setWebsite, standalone, toggleStandalone, monthlyTotal, signed, setSigned,
   };
 }
 
@@ -77,7 +75,7 @@ export function ProductionTotal() {
 }
 
 export function ConfigurationChecklist({ showPreview = false }: { showPreview?: boolean }) {
-  const { software, setSoftware, website, setWebsite, servicesIncluded, standalone, toggleStandalone, signed } = useProduction();
+  const { software, setSoftware, website, setWebsite, standalone, toggleStandalone, signed } = useProduction();
   return (
     <fieldset className={`${paper.productionChecklist} ${paper.configuration}`}>
       <legend>LeaseMagnets configuration</legend>
@@ -87,23 +85,19 @@ export function ConfigurationChecklist({ showPreview = false }: { showPreview?: 
         <span>LeaseMagnets Full Suite</span>
         <b>{dollars(monthlyPrices.software)}/mo</b>
       </label>
-      <label>
-        <input type="checkbox" checked={website} disabled={signed} onChange={e => setWebsite(e.target.checked)} />
-        <span>LeaseMagnets website</span><b>{dollars(monthlyPrices.website)}/mo</b>
-      </label>
       <fieldset className={paper.softwareServices}>
-        <legend>{servicesIncluded ? "Included leasing services" : "Choose standalone services"}</legend>
+        <legend>{software ? "Included with LeaseMagnets Full Suite" : "Optional leasing services"}</legend>
         {softwareServices.map(service => (
           <div key={service.id}>
             <label>
-              <input type="checkbox" disabled={signed || servicesIncluded} checked={servicesIncluded || standalone.includes(service.id)} onChange={() => toggleStandalone(service.id)} />
+              <input type="checkbox" disabled={signed || software} checked={software || standalone.includes(service.id)} onChange={() => toggleStandalone(service.id)} />
               <span>
                 {service.label}
                 {"detail" in service
                   ? <small>{service.detail} per month</small>
-                  : servicesIncluded && <small>{dollars(service.price)}/mo standalone</small>}
+                  : software && <small>{dollars(service.price)}/mo standalone</small>}
               </span>
-              <b>{servicesIncluded ? "Included" : `${dollars(service.price)}/mo`}</b>
+              <b>{software ? "Included" : `${dollars(service.price)}/mo`}</b>
             </label>
             {showPreview && service.id === "leasing-agent" && <TourBubblePreview />}
           </div>
@@ -112,11 +106,15 @@ export function ConfigurationChecklist({ showPreview = false }: { showPreview?: 
       <div className={paper.linkGroup}>
         <NeighborhoodDemoLink />
       </div>
+      <label>
+        <input type="checkbox" checked={website} disabled={signed} onChange={e => setWebsite(e.target.checked)} />
+        <span>LeaseMagnets website</span><b>{dollars(monthlyPrices.website)}/mo</b>
+      </label>
       {website ? (
         <div className={paper.inclusions}>
           <strong>Included with the LeaseMagnets website</strong>
           <ul>
-            <li>Managed Video Ads with retargeting on YouTube and Meta</li>
+            <li>YouTube and Meta ad setup and retargeting management</li>
             <li>Property website with local SEO/GEO optimization</li>
             <li>SEO/GEO blog posts written and published by LeaseMagnets</li>
             <li>Automatic posting to the property’s YouTube channel, YouTube Shorts, and TikTok</li>
