@@ -4,10 +4,22 @@ import { Signatory } from "../../forum/launch-video/proposal";
 import styles from "../../forum/launch-video/proposal.module.css";
 import paper from "./agreement.module.css";
 
-export function ScopeApproval({ packageFee }: { packageFee: string }) {
+export function ScopeApproval({ productionFee, proProductionFee, actorFee }: {
+  productionFee: string;
+  proProductionFee: string;
+  actorFee: string;
+}) {
   return <section className={paper.approval} aria-labelledby="approval-title">
     <h3 id="approval-title">Agreement approval</h3>
-    <p>By signing below, both parties approve the Red Road Commons launch package for {packageFee} one time. Highmark can decide on software continuation after the included first year.</p>
+    <p>By signing below, both parties approve the selected production option and the terms above.</p>
+    <fieldset className="mb-5">
+      <legend className="mb-2 font-semibold">One-time production fee</legend>
+      <div className="flex flex-wrap gap-x-6 gap-y-2">
+        <label><input type="radio" name="production-tier" value="standard" /> Standard · {productionFee}</label>
+        <label><input type="radio" name="production-tier" value="pro" /> Pro · {proProductionFee}</label>
+      </div>
+      <label className="mt-3 block"><input type="checkbox" name="professional-actor" /> Add a professional actor · +{actorFee}</label>
+    </fieldset>
     <div className={styles.signGrid}>
       <Signatory provider={false} customer="Highmark Residential" />
       <Signatory provider />
