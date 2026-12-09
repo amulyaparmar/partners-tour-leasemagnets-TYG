@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ConversionAndAds } from "./conversion-and-ads";
+import { NeighborhoodDemoLink } from "./neighborhood-demo";
 import paper from "./agreement.module.css";
 
 const evidence = [
@@ -19,7 +20,7 @@ const evidence = [
   },
 ];
 
-export function MarketingStrategy({ neighborhoodTour }: { neighborhoodTour: string }) {
+export function MarketingStrategy() {
   return (
     <section id="strategy" aria-labelledby="strategy-title" className={`${paper.sheet} ${paper.strategy}`}>
       <header className={paper.sectionBanner}>
@@ -40,7 +41,9 @@ export function MarketingStrategy({ neighborhoodTour }: { neighborhoodTour: stri
         </div>
         <div>
           <dt>Connect the neighborhood tour to the agent</dt>
-          <dd>Add the <a href={neighborhoodTour}>interactive Red Road neighborhood tour</a> to the agent and put verified routes, landmarks, and property details in its knowledge base. Use those details on the website to target “Best student housing near University of Miami” in Google and AI-generated answers.</dd>
+          <dd>Add the interactive Red Road Commons neighborhood tour to the agent and put verified routes, landmarks, and property details in its knowledge base. Use those details on the website to target “Best student housing near University of Miami” in Google and AI-generated answers.
+            <p><NeighborhoodDemoLink /></p>
+          </dd>
         </div>
         <div>
           <dt>Run tour footage as YouTube and Meta ads</dt>

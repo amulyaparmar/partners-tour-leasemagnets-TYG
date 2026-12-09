@@ -4,6 +4,7 @@ import { TourPlayer, UniversityTrailsSamples } from "./tour-player";
 import { MarketingStrategy } from "./marketing-strategy";
 import { ConfigurationChecklist, ProductionChecklist, ProductionProvider, ProductionTotal, RenewalTotal, ScopeApproval } from "./scope-approval";
 import { dollars, monthlyPrices, productionPrices, videoViewAllowance, websitePhotoFee } from "./production-prices";
+import { NeighborhoodDemoLink } from "./neighborhood-demo";
 import paper from "./agreement.module.css";
 
 export const metadata: Metadata = {
@@ -19,15 +20,6 @@ const videographerFee = dollars(productionPrices.videographer);
 const actorFee = dollars(productionPrices.actor);
 const minimumAdBudget = "$450/month";
 const recommendedAdBudget = "$600/month";
-
-const neighborhoodTour = "https://nearby.tour.new/?publishedStory=6711c1fb-9cd9-4331-b414-4f8ac930e044";
-const neighborhoodMap = "https://nearby.tour.new/?" + new URLSearchParams({
-  view: "public",
-  intro: "skip",
-  address: "6620 SW 57th Ave, South Miami, FL 33143, USA",
-  lat: "25.7089932",
-  lng: "-80.2861485",
-});
 
 export default function RedRoadCommonsProposal() {
   return (
@@ -54,8 +46,7 @@ export default function RedRoadCommonsProposal() {
         <div className={paper.intro}>
           <p>Highmark can film its own guided tour with the {productionFee} self-setup option or add a professional videographer for {videographerFee}. The website’s video-first leasing agent helps students find a floor plan, explore the neighborhood, and book a visit. Managed video ads bring tour viewers back to the site.</p>
           <div className={paper.linkGroup}>
-            <a href="#neighborhood-map">Explore the neighborhood map ↓</a>
-            <a href={neighborhoodTour}>Open the neighborhood tour ↗</a>
+            <NeighborhoodDemoLink />
             <a href={propertySite}>View the website demo ↗</a>
           </div>
         </div>
@@ -76,11 +67,7 @@ export default function RedRoadCommonsProposal() {
             <article>
               <div className={paper.itemHead}><h3>Website &amp; video-first leasing agent</h3><a href="#investment">Website package</a></div>
               <p>The website’s “Tour Now” button opens the video-first leasing agent. Students can choose a chapter, open a floor plan, explore the campus route in the interactive neighborhood tour, or request a visit.</p>
-              <div className={paper.linkGroup}><a href={neighborhoodTour}>Explore the neighborhood tour ↗</a><a href="#verified-leads">See phone verification ↓</a><a href="https://www.astoriadenton.com/">Visit Astoria ↗</a></div>
-              <figure id="neighborhood-map" className={paper.neighborhoodMap}>
-                <figcaption><strong>Red Road Commons neighborhood map</strong><a href={neighborhoodMap} target="_blank" rel="noreferrer">Open full map ↗</a></figcaption>
-                <iframe src={neighborhoodMap} title="Interactive map of Red Road Commons and the surrounding South Miami neighborhood" loading="lazy" allowFullScreen />
-              </figure>
+              <div className={paper.linkGroup}><NeighborhoodDemoLink /><a href="#verified-leads">See phone verification ↓</a><a href="https://www.astoriadenton.com/">Visit Astoria ↗</a></div>
             </article>
             <article>
               <div className={paper.itemHead}><h3>Managed Video Ads</h3><a href="#investment">View pricing ↓</a></div>
@@ -101,7 +88,7 @@ export default function RedRoadCommonsProposal() {
           <div className={paper.budget}>
             <div>
               <ProductionChecklist />
-              <ConfigurationChecklist neighborhoodTour={neighborhoodTour} showPreview />
+              <ConfigurationChecklist showPreview />
               <dl className={paper.ledger}>
                 <div><dt>Optional additional video ad spend<br /><small>YouTube and Meta · 0% agency fee with LeaseMagnets Full Suite</small></dt><dd>From {minimumAdBudget}<br /><small>{recommendedAdBudget} recommended</small></dd></div>
               </dl>
@@ -115,7 +102,7 @@ export default function RedRoadCommonsProposal() {
           <p className={paper.pricingNote}><a href="#agreement">Review the agreement ↓</a></p>
         </section>
       </article>
-      <MarketingStrategy neighborhoodTour={neighborhoodTour} />
+      <MarketingStrategy />
       <article className={paper.sheet} aria-labelledby="agreement-title">
         <header className={paper.masthead}>
           <span className={paper.wordmark}>LeaseMagnets</span>
@@ -160,7 +147,7 @@ export default function RedRoadCommonsProposal() {
             <div><dt>After year one</dt><dd>LeaseMagnets Full Suite costs {dollars(monthlyPrices.software)}/month and the website costs {dollars(monthlyPrices.website)}/month. Either includes the Virtual Leasing Agent, Neighborhood Tours, video views and Instagram embed. Highmark can also choose these services individually at the rates below. Monthly billing begins only if Highmark chooses to renew.</dd></div>
           </dl>
         </section>
-        <ScopeApproval neighborhoodTour={neighborhoodTour} />
+        <ScopeApproval />
       </article>
     </main></ProductionProvider>
   );

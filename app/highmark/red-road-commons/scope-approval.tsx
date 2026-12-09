@@ -3,6 +3,7 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { Signatory } from "../../forum/launch-video/proposal";
 import styles from "../../forum/launch-video/proposal.module.css";
+import { NeighborhoodDemoLink } from "./neighborhood-demo";
 import paper from "./agreement.module.css";
 import { dollars, monthlyPrices, productionPrices, softwareServices, websitePhotoFee, type SoftwareServiceId } from "./production-prices";
 import { TourBubblePreview } from "./tour-bubble-preview";
@@ -61,7 +62,7 @@ export function ProductionTotal() {
   return <output aria-label="One-time tour production total">{dollars(total)}</output>;
 }
 
-export function ConfigurationChecklist({ neighborhoodTour, showPreview = false }: { neighborhoodTour: string; showPreview?: boolean }) {
+export function ConfigurationChecklist({ showPreview = false }: { showPreview?: boolean }) {
   const { software, setSoftware, website, setWebsite, servicesIncluded, standalone, toggleStandalone, signed } = useProduction();
   return (
     <fieldset className={`${paper.productionChecklist} ${paper.configuration}`}>
@@ -95,8 +96,7 @@ export function ConfigurationChecklist({ neighborhoodTour, showPreview = false }
         ))}
       </fieldset>
       <div className={paper.linkGroup}>
-        <a href="#neighborhood-map">View the neighborhood map</a>
-        <a href={neighborhoodTour}>Open the interactive tour ↗</a>
+        <NeighborhoodDemoLink />
       </div>
       {website ? (
         <div className={paper.inclusions}>
@@ -119,14 +119,14 @@ export function RenewalTotal() {
   return <output aria-label="Monthly renewal total">{dollars(monthlyTotal)}/month</output>;
 }
 
-export function ScopeApproval({ neighborhoodTour }: { neighborhoodTour: string }) {
+export function ScopeApproval() {
   const { setSigned } = useProduction();
   return <section className={paper.approval} aria-labelledby="approval-title">
     <h3 id="approval-title">Agreement approval</h3>
     <p>By signing below, both parties approve the checked items and the terms above.</p>
     <ProductionChecklist />
     <p>One-time tour production total　<strong><ProductionTotal /></strong></p>
-    <ConfigurationChecklist neighborhoodTour={neighborhoodTour} />
+    <ConfigurationChecklist />
     <p>Monthly total if renewed　<strong><RenewalTotal /></strong></p>
     <div className={styles.signGrid}>
       <Signatory provider={false} customer="Highmark Residential" onSign={() => setSigned(true)} />
