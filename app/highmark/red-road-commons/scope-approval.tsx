@@ -51,7 +51,7 @@ export function ProductionTotal() {
   return <output aria-label="One-time tour production total">{dollars(total)}</output>;
 }
 
-export function ConfigurationChecklist({ showPreview = false }: { showPreview?: boolean }) {
+export function ConfigurationChecklist({ neighborhoodTour, showPreview = false }: { neighborhoodTour: string; showPreview?: boolean }) {
   const { software, setSoftware, website, setWebsite, signed } = useProduction();
   return (
     <fieldset className={`${paper.productionChecklist} ${paper.configuration}`}>
@@ -67,6 +67,19 @@ export function ConfigurationChecklist({ showPreview = false }: { showPreview?: 
         <input type="checkbox" checked={website} disabled={signed} onChange={e => setWebsite(e.target.checked)} />
         <span>LeaseMagnets website</span><b>{dollars(monthlyPrices.website)}/mo</b>
       </label>
+      {software && website ? (
+        <div className={paper.inclusions}>
+          <strong>Included with the tour and website</strong>
+          <ul>
+            <li>Managed Video Ads with retargeting on YouTube and Meta</li>
+            <li>Property website with local SEO/GEO optimization</li>
+            <li>LeaseMagnets SEO/GEO-optimized blog</li>
+            <li>Video-first leasing agent</li>
+            <li><a href="#neighborhood-map">Neighborhood map</a> and <a href={neighborhoodTour}>interactive tour</a></li>
+            <li>Short tour videos cross-posted to YouTube Shorts and TikTok</li>
+          </ul>
+        </div>
+      ) : <p>Check both services to include the full tour and website package.</p>}
     </fieldset>
   );
 }
@@ -76,14 +89,14 @@ export function RenewalTotal() {
   return <output aria-label="Monthly renewal total">{dollars(monthlyTotal)}/month</output>;
 }
 
-export function ScopeApproval() {
+export function ScopeApproval({ neighborhoodTour }: { neighborhoodTour: string }) {
   const { setSigned } = useProduction();
   return <section className={paper.approval} aria-labelledby="approval-title">
     <h3 id="approval-title">Agreement approval</h3>
     <p>By signing below, both parties approve the checked items and the terms above.</p>
     <ProductionChecklist />
     <p>One-time tour production total　<strong><ProductionTotal /></strong></p>
-    <ConfigurationChecklist />
+    <ConfigurationChecklist neighborhoodTour={neighborhoodTour} />
     <p>Monthly total if renewed　<strong><RenewalTotal /></strong></p>
     <div className={styles.signGrid}>
       <Signatory provider={false} customer="Highmark Residential" onSign={() => setSigned(true)} />

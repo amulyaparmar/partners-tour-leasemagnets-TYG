@@ -120,6 +120,11 @@
 .configuration p, .configuration small { color: #505458; font-size: .86rem; }
 .configuration p { margin: 3px 0 10px; }
 .configuration small { display: block; margin-top: 3px; }
+.inclusions { padding: 14px 16px; border-left: 3px solid #1764e8; background: #f4f8fc; }
+.inclusions ul { margin-top: 6px; padding-left: 1.45rem; list-style-type: "✓  "; }
+.inclusions li { padding-block: 2px; }
+.inclusions li::marker { color: #13529c; }
+.inclusions a { text-decoration: underline; text-underline-offset: 3px; }
 .bubblePreview button { color: #13529c; font-size: .88rem; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding-block: 5px; }
 .bubblePreview img { display: block; width: 100%; height: auto; border: 1px solid #cfd7dd; border-radius: 6px; }
 .ledger { border-top: 1px solid var(--ink); }
