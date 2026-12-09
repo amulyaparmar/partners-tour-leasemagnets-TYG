@@ -19,7 +19,7 @@ function useQuoteState() {
   const total = productionPrices.selfSetup
     + (videographer ? productionPrices.videographer : 0)
     + (actor ? productionPrices.actor : 0)
-    + (lifestyleMedia ? productionPrices.lifestyleMedia : 0);
+    + (lifestyleMedia && !website ? productionPrices.lifestyleMedia : 0);
   const standaloneTotal = softwareServices.reduce(
     (sum, service) => sum + (standalone.includes(service.id) ? service.price : 0), 0
   );
@@ -56,7 +56,11 @@ export function ProductionChecklist() {
     <label><input type="checkbox" checked disabled /><span>Standard Tour Self-Setup</span><b>{dollars(productionPrices.selfSetup)}</b></label>
     <label><input type="checkbox" checked={quote.videographer} onChange={e => quote.setVideographer(e.target.checked)} /><span>Pro videographer upgrade</span><b>+{dollars(productionPrices.videographer)}</b></label>
     <label><input type="checkbox" checked={quote.actor} onChange={e => quote.setActor(e.target.checked)} /><span>Pro actor</span><b>+{dollars(productionPrices.actor)}</b></label>
-    <label><input type="checkbox" checked={quote.lifestyleMedia} onChange={e => quote.setLifestyleMedia(e.target.checked)} /><span>{lifestyleMediaLabel}</span><b>+{dollars(productionPrices.lifestyleMedia)}</b></label>
+    <label>
+      <input type="checkbox" checked={quote.website || quote.lifestyleMedia} disabled={quote.website} onChange={e => quote.setLifestyleMedia(e.target.checked)} />
+      <span>{lifestyleMediaLabel}</span>
+      <b>{quote.website ? "Included with website" : `+${dollars(productionPrices.lifestyleMedia)}`}</b>
+    </label>
   </fieldset>;
 }
 
@@ -110,6 +114,7 @@ export function ConfigurationChecklist({ showPreview = false }: { showPreview?: 
             <li>LeaseMagnets SEO/GEO-optimized blog</li>
             <li>Short tour videos cross-posted to YouTube Shorts and TikTok</li>
             <li>Replace website stock photos with Red Road Commons photography</li>
+            <li>AI media upgrades and lifestyle videos</li>
           </ul>
         </div>
       ) : <p>Optional stock-photo replacement on Highmark’s existing website costs {websitePhotoFee} one time.</p>}
