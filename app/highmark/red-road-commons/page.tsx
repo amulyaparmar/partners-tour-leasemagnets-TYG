@@ -16,7 +16,8 @@ const assets = "/proposals/highmark/red-road-commons";
 const packageFee = "$4,000";
 const continuationRate = "$250/month";
 const actorFee = "$1,500";
-const adBudgets = { starting: "$300/month", recommended: "$600/month" };
+const adBudgetRange = "$300–$600/month";
+const recommendedAdBudget = "$600/month";
 
 const neighborhoodTour = "https://nearby.tour.new/?publishedStory=6711c1fb-9cd9-4331-b414-4f8ac930e044";
 const neighborhoodMap = "https://nearby.tour.new/?" + new URLSearchParams({
@@ -105,8 +106,7 @@ export default function RedRoadCommonsProposal() {
               <div><dt>Video-first leasing agent</dt><dd>Included</dd></div>
               <div><dt><a href="#neighborhood-map" className="underline underline-offset-4">Neighborhood map</a> and <a href={neighborhoodTour} className="underline underline-offset-4">interactive tour ↗</a></dt><dd>Included</dd></div>
               <div><dt>Tour software · year one</dt><dd>$0 additional</dd></div>
-              <div><dt>Video ad budget · good starting point</dt><dd>{adBudgets.starting}</dd></div>
-              <div><dt>Video ad budget · <strong>recommended</strong></dt><dd>{adBudgets.recommended}</dd></div>
+              <div><dt>Video ad spend · YouTube and Meta</dt><dd>{adBudgetRange}<br /><small>{recommendedAdBudget} recommended</small></dd></div>
             </dl>
             <div className={paper.total}>
               <span>Complete launch package</span>
@@ -114,7 +114,7 @@ export default function RedRoadCommonsProposal() {
               <div>After year one, software continuation is optional and recommended at <b>{continuationRate}</b>.</div>
             </div>
           </div>
-          <p className={paper.pricingNote}>Choose one monthly ad budget. The full amount goes to YouTube and Meta video placements while campaigns run. <a href="#agreement">Review the agreement ↓</a></p>
+          <p className={paper.pricingNote}>The full monthly ad budget goes to YouTube and Meta video placements while campaigns run. <a href="#agreement">Review the agreement ↓</a></p>
         </section>
       </article>
       <MarketingStrategy neighborhoodTour={neighborhoodTour} />
@@ -157,7 +157,7 @@ export default function RedRoadCommonsProposal() {
             <div><dt>Website and tours</dt><dd>LeaseMagnets will build the Red Road Commons website, connect the interactive neighborhood map and narrated tour to its video-first leasing agent, and optimize local housing content for search and AI discovery.</dd></div>
             <div><dt>Managed Video Ads</dt><dd>LeaseMagnets will deliver pre-built YouTube and Meta video ads and manage retargeting for tour viewers.</dd></div>
             <div><dt>Package fee</dt><dd>{packageFee} one time covers the base launch package and the first year of software. The actor fee applies only if Highmark selects the upgrade.</dd></div>
-            <div><dt>Video ad spend</dt><dd>Highmark selects one monthly media budget in addition to the launch fee. The starting budget is {adBudgets.starting}. We recommend {adBudgets.recommended}. The entire selected amount funds YouTube and Meta video placements while campaigns run.</dd></div>
+            <div><dt>Video ad spend</dt><dd>Highmark selects a budget of {adBudgetRange} for YouTube and Meta video placements while campaigns run. We recommend {recommendedAdBudget}. This spend is separate from the launch fee and software renewal.</dd></div>
             <div><dt>After year one</dt><dd>Highmark may continue the software for {continuationRate}. We recommend continuing. Software billing begins only if Highmark chooses this option after year one.</dd></div>
           </dl>
         </section>
