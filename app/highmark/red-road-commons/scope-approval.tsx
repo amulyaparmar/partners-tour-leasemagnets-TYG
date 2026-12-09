@@ -5,19 +5,21 @@ import { Signatory } from "../../forum/launch-video/proposal";
 import styles from "../../forum/launch-video/proposal.module.css";
 import { NeighborhoodDemoLink } from "./neighborhood-demo";
 import paper from "./agreement.module.css";
-import { dollars, monthlyPrices, productionPrices, softwareServices, websitePhotoFee, type SoftwareServiceId } from "./production-prices";
+import { dollars, lifestyleMediaLabel, monthlyPrices, productionPrices, softwareServices, websitePhotoFee, type SoftwareServiceId } from "./production-prices";
 import { TourBubblePreview } from "./tour-bubble-preview";
 
 function useQuoteState() {
   const [videographer, setVideographer] = useState(false);
   const [actor, setActor] = useState(false);
+  const [lifestyleMedia, setLifestyleMedia] = useState(false);
   const [software, setSoftware] = useState(true);
   const [website, setWebsite] = useState(true);
   const [standalone, setStandalone] = useState<SoftwareServiceId[]>([]);
   const [signed, setSigned] = useState(false);
   const total = productionPrices.selfSetup
     + (videographer ? productionPrices.videographer : 0)
-    + (actor ? productionPrices.actor : 0);
+    + (actor ? productionPrices.actor : 0)
+    + (lifestyleMedia ? productionPrices.lifestyleMedia : 0);
   const standaloneTotal = softwareServices.reduce(
     (sum, service) => sum + (standalone.includes(service.id) ? service.price : 0), 0
   );
@@ -29,7 +31,7 @@ function useQuoteState() {
     setStandalone(selected => selected.includes(id) ? selected.filter(item => item !== id) : [...selected, id]);
   }
   return {
-    videographer, setVideographer, actor, setActor, total,
+    videographer, setVideographer, actor, setActor, lifestyleMedia, setLifestyleMedia, total,
     software, setSoftware, website, setWebsite, servicesIncluded, standalone, toggleStandalone, monthlyTotal, signed, setSigned,
   };
 }
@@ -54,6 +56,7 @@ export function ProductionChecklist() {
     <label><input type="checkbox" checked disabled /><span>Standard Tour Self-Setup</span><b>{dollars(productionPrices.selfSetup)}</b></label>
     <label><input type="checkbox" checked={quote.videographer} onChange={e => quote.setVideographer(e.target.checked)} /><span>Pro videographer upgrade</span><b>+{dollars(productionPrices.videographer)}</b></label>
     <label><input type="checkbox" checked={quote.actor} onChange={e => quote.setActor(e.target.checked)} /><span>Pro actor</span><b>+{dollars(productionPrices.actor)}</b></label>
+    <label><input type="checkbox" checked={quote.lifestyleMedia} onChange={e => quote.setLifestyleMedia(e.target.checked)} /><span>{lifestyleMediaLabel}</span><b>+{dollars(productionPrices.lifestyleMedia)}</b></label>
   </fieldset>;
 }
 

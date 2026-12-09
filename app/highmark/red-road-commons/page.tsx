@@ -3,7 +3,7 @@ import Image from "next/image";
 import { TourPlayer, UniversityTrailsSamples } from "./tour-player";
 import { MarketingStrategy } from "./marketing-strategy";
 import { ConfigurationChecklist, ProductionChecklist, ProductionProvider, ProductionTotal, RenewalTotal, ScopeApproval } from "./scope-approval";
-import { dollars, monthlyPrices, productionPrices, videoViewAllowance, websitePhotoFee } from "./production-prices";
+import { dollars, lifestyleMediaLabel, monthlyPrices, productionPrices, videoViewAllowance, websitePhotoFee } from "./production-prices";
 import { NeighborhoodDemoLink } from "./neighborhood-demo";
 import paper from "./agreement.module.css";
 
@@ -63,6 +63,10 @@ export default function RedRoadCommonsProposal() {
               <p>With self-setup, Highmark’s team films the roommate floor plan, amenities, and route to the University of Miami. Add a professional videographer for {videographerFee} to handle filming, or feature a professional actor for an additional {actorFee}. Highmark can select either upgrade or both.</p>
               <UniversityTrailsSamples actorFee={actorFee} />
               <div className={paper.linkGroup}><a href="#scope-title">See the three chapters ↓</a><a href="https://tour.video/guide/pro-tour-preview-tyg.mp4">Watch a pro tour preview ↗</a></div>
+            </article>
+            <article>
+              <div className={paper.itemHead}><h3>{lifestyleMediaLabel}</h3><a href="#investment">{dollars(productionPrices.lifestyleMedia)} one time</a></div>
+              <p>Add AI-enhanced property media and lifestyle videos that show students what daily life at Red Road Commons could look like.</p>
             </article>
             <article>
               <div className={paper.itemHead}><h3>Website &amp; video-first leasing agent</h3><a href="#investment">Website package</a></div>
@@ -141,7 +145,7 @@ export default function RedRoadCommonsProposal() {
             <div><dt>Filming</dt><dd>Highmark will select the model and neighborhood stops and arrange access. Highmark’s team films the three chapters with self-setup. If Highmark selects the videographer upgrade, LeaseMagnets provides a professional to film them. LeaseMagnets edits the tour. Both teams will confirm the filming format, shot list, and dates in writing.</dd></div>
             <div><dt>Website and tours</dt><dd>The LeaseMagnets website includes local SEO/GEO optimization and a LeaseMagnets blog. LeaseMagnets will connect the neighborhood map and interactive tour to the video-first leasing agent and cross-post short tour videos to YouTube Shorts and TikTok.</dd></div>
             <div><dt>Managed Video Ads</dt><dd>LeaseMagnets Full Suite and the LeaseMagnets website each include the same monthly allowance of {videoViewAllowance}. With the website, LeaseMagnets will also prepare the ads and manage retargeting for tour viewers.</dd></div>
-            <div><dt>Production fee</dt><dd>Standard Tour Self-Setup costs {productionFee} one time. The optional professional videographer adds {videographerFee}, and the optional professional actor adds {actorFee}. Each selected upgrade is charged once.</dd></div>
+            <div><dt>Production fee</dt><dd>Standard Tour Self-Setup costs {productionFee} one time. Highmark may add a professional videographer for {videographerFee}, a professional actor for {actorFee}, or AI media upgrades and lifestyle videos for {dollars(productionPrices.lifestyleMedia)}. Each selected upgrade is charged once.</dd></div>
             <div><dt>Website photography</dt><dd>LeaseMagnets can replace the stock photos on Highmark’s existing site with high-quality photos of Red Road Commons for {websitePhotoFee} one time. If Highmark uses the LeaseMagnets website, this work is included at no additional charge.</dd></div>
             <div><dt>Optional additional video ad spend</dt><dd>Highmark may add a separate YouTube and Meta media budget starting at {minimumAdBudget}. We recommend {recommendedAdBudget}. With LeaseMagnets Full Suite, the agency fee on this spend is 0%.</dd></div>
             <div><dt>After year one</dt><dd>LeaseMagnets Full Suite costs {dollars(monthlyPrices.software)}/month and the website costs {dollars(monthlyPrices.website)}/month. Either includes the Virtual Leasing Agent, Neighborhood Tours, video views and Instagram embed. Highmark can also choose these services individually at the rates below. Monthly billing begins only if Highmark renews after the included first year.</dd></div>
