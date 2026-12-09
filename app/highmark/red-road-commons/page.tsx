@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 const propertySite = "https://main-thread-red-road-commons.vercel.app/";
 const assets = "/proposals/highmark/red-road-commons";
-const packageFee = "$4,000";
+const packageFee = "$2,500";
 const continuationRate = "$250/month";
 const actorFee = "$1,500";
 const adBudgetRange = "$300–$600/month";
