@@ -3,7 +3,7 @@ import Image from "next/image";
 import { TourPlayer, UniversityTrailsSamples } from "./tour-player";
 import { MarketingStrategy } from "./marketing-strategy";
 import { ConfigurationChecklist, ProductionChecklist, ProductionProvider, ProductionTotal, RenewalTotal, ScopeApproval } from "./scope-approval";
-import { dollars, monthlyAdViews, monthlyPrices, productionPrices } from "./production-prices";
+import { dollars, monthlyPrices, productionPrices, videoViewAllowance } from "./production-prices";
 import paper from "./agreement.module.css";
 
 export const metadata: Metadata = {
@@ -85,7 +85,7 @@ export default function RedRoadCommonsProposal() {
             </article>
             <article>
               <div className={paper.itemHead}><h3>Managed Video Ads</h3><a href="#investment">View pricing ↓</a></div>
-              <p>With the tour and website package, we’ll prepare YouTube and Meta video ads and manage retargeting. The software plan includes {monthlyAdViews} video ad views per month across both platforms. A student who watched the tour can see a follow-up clip with a link back to floor plans or a visit booking.</p>
+              <p>With the tour and website package, we’ll prepare video ads and manage retargeting. The software plan includes {videoViewAllowance}. A student who watched the tour can see a follow-up clip with a link back to floor plans or a visit booking.</p>
               <div className={paper.linkGroup}><a href="#video-ads">Compare campaign results ↓</a></div>
             </article>
             <article>
@@ -155,11 +155,11 @@ export default function RedRoadCommonsProposal() {
           <dl>
             <div><dt>Filming</dt><dd>Highmark will select the model and neighborhood stops and arrange access. Highmark’s team films the three chapters with self-setup. If Highmark selects the videographer upgrade, LeaseMagnets provides a professional to film them. LeaseMagnets edits the tour. Both teams will confirm the filming format, shot list, and dates in writing.</dd></div>
             <div><dt>Website and tours</dt><dd>The combined tour and website package includes the Red Road Commons website, local SEO/GEO optimization and a LeaseMagnets blog. LeaseMagnets will connect the neighborhood map and interactive tour to the video-first leasing agent and cross-post short tour videos to YouTube Shorts and TikTok.</dd></div>
-            <div><dt>Managed Video Ads</dt><dd>The software plan includes {monthlyAdViews} video ad views per month across YouTube and Meta. With the combined package, LeaseMagnets will also prepare the ads and manage retargeting for tour viewers.</dd></div>
+            <div><dt>Managed Video Ads</dt><dd>The software plan includes {videoViewAllowance}. With the combined package, LeaseMagnets will also prepare the ads and manage retargeting for tour viewers.</dd></div>
             <div><dt>Production fee</dt><dd>Standard Tour Self-Setup costs {productionFee} one time. The optional professional videographer adds {videographerFee}, and the optional professional actor adds {actorFee}. Each selected upgrade is charged once.</dd></div>
             <div><dt>Website photography</dt><dd>LeaseMagnets can replace the stock photos on Highmark’s existing site with high-quality photos of Red Road Commons for {websitePhotoFee} one time. If Highmark uses the LeaseMagnets website, this work is included at no additional charge.</dd></div>
             <div><dt>Optional boosted video ad spend</dt><dd>Highmark may add a separate YouTube and Meta media budget starting at {minimumAdBudget}. We recommend {recommendedAdBudget} while boosted campaigns run.</dd></div>
-            <div><dt>After year one</dt><dd>The LeaseMagnets tour software costs {dollars(monthlyPrices.software)}/month and the LeaseMagnets website costs {dollars(monthlyPrices.website)}/month. Monthly billing begins only if Highmark chooses to renew.</dd></div>
+            <div><dt>After year one</dt><dd>The {dollars(monthlyPrices.software)}/month software includes the Virtual Leasing Agent, Neighborhood Tours, video views and Instagram embed. Highmark can also choose these services individually at the rates in the configuration below. The website costs {dollars(monthlyPrices.website)}/month. Monthly billing begins only if Highmark chooses to renew.</dd></div>
           </dl>
         </section>
         <ScopeApproval neighborhoodTour={neighborhoodTour} />
