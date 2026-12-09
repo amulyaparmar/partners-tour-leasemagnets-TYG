@@ -18,7 +18,7 @@ const productionFee = dollars(productionPrices.selfSetup);
 const videographerFee = dollars(productionPrices.videographer);
 const websitePhotoFee = "$1,000";
 const softwareRate = "$350/month";
-const monthlyAdViews = "3,000";
+const monthlyAdViews = "6,000";
 const actorFee = dollars(productionPrices.actor);
 const adBudgetRange = "$300–$600/month";
 const recommendedAdBudget = "$600/month";
@@ -111,7 +111,7 @@ export default function RedRoadCommonsProposal() {
                 <div><dt>Video-first leasing agent</dt><dd>Included</dd></div>
                 <div><dt><a href="#neighborhood-map" className="underline underline-offset-4">Neighborhood map</a> and <a href={neighborhoodTour} className="underline underline-offset-4">interactive tour ↗</a></dt><dd>Included</dd></div>
                 <div><dt>Tour software and managed video ads · after the included first year<br /><small>Includes {monthlyAdViews} video ad views per month.</small></dt><dd>{softwareRate}</dd></div>
-                <div><dt>Video ad spend · YouTube and Meta</dt><dd>{adBudgetRange}<br /><small>{recommendedAdBudget} recommended</small></dd></div>
+                <div><dt>Boosted Video ad spend · YouTube and Meta</dt><dd><strong>{adBudgetRange}</strong><br /><small><strong>{recommendedAdBudget} recommended</strong></small></dd></div>
               </dl>
             </div>
             <div className={paper.total}>
@@ -120,7 +120,7 @@ export default function RedRoadCommonsProposal() {
               <div>The first year of software is included. Optional continuation is <b>{softwareRate}</b>.</div>
             </div>
           </div>
-          <p className={paper.pricingNote}>The full monthly ad budget goes to YouTube and Meta video placements while campaigns run. <a href="#agreement">Review the agreement ↓</a></p>
+          <p className={paper.pricingNote}>The full boosted ad budget goes to YouTube and Meta video placements while campaigns run. <a href="#agreement">Review the agreement ↓</a></p>
         </section>
       </article>
       <MarketingStrategy neighborhoodTour={neighborhoodTour} />
@@ -164,7 +164,7 @@ export default function RedRoadCommonsProposal() {
             <div><dt>Managed Video Ads</dt><dd>The software plan includes {monthlyAdViews} video ad views per month across YouTube and Meta. LeaseMagnets will prepare the ads and manage retargeting for tour viewers.</dd></div>
             <div><dt>Production fee</dt><dd>Standard Tour Self-Setup costs {productionFee} one time. The optional professional videographer adds {videographerFee}, and the optional professional actor adds {actorFee}. Each selected upgrade is charged once.</dd></div>
             <div><dt>Website photography</dt><dd>LeaseMagnets can replace the stock photos on Highmark’s existing site with high-quality photos of Red Road Commons for {websitePhotoFee} one time. If Highmark uses the LeaseMagnets website, this work is included at no additional charge.</dd></div>
-            <div><dt>Video ad spend</dt><dd>Highmark selects a budget of {adBudgetRange} for YouTube and Meta video placements while campaigns run. We recommend {recommendedAdBudget}.</dd></div>
+            <div><dt>Boosted Video ad spend</dt><dd>Highmark selects a budget of {adBudgetRange} for boosted video placements on YouTube and Meta while campaigns run. We recommend {recommendedAdBudget}.</dd></div>
             <div><dt>After year one</dt><dd>Highmark may continue the software for {softwareRate}. Software billing begins only if Highmark chooses this option after year one.</dd></div>
           </dl>
         </section>
